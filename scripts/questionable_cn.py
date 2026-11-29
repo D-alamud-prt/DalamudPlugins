@@ -29,7 +29,7 @@ import zipfile
 zipfile.ZipExtFile._update_crc = lambda self, newdata: None  # type: ignore[assignment]
 
 UPSTREAM = "https://love.puni.sh/ment.json"
-OWNER = "Dain-queen"
+OWNER = "D-alamud-prt"
 PUBLIC_REPO = "DalamudPlugins"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{PUBLIC_REPO}/main"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +40,7 @@ PATCH_REV = 1
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "Dain-queen-DalamudPlugins"})
+    req = urllib.request.Request(url, headers={"User-Agent": "D-alamud-prt-DalamudPlugins"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return r.read()
 

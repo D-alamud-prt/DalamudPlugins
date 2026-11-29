@@ -13,7 +13,7 @@ import sys
 import time
 import zipfile
 
-OWNER = "Dain-queen"
+OWNER = "D-alamud-prt"
 PUBLIC_REPO = "DalamudPlugins"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{PUBLIC_REPO}/main"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

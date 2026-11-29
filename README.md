@@ -1,4 +1,4 @@
-# Dain-queen Dalamud 플러그인 저장소
+# D-alamud-prt Dalamud 플러그인 저장소
 
 FF14 한국 서버(Dalamud 15)용 플러그인 모음입니다. 플러그인 인스톨러에서 바로 설치하고 업데이트할 수 있습니다.
 
@@ -8,7 +8,7 @@ FF14 한국 서버(Dalamud 15)용 플러그인 모음입니다. 플러그인 인
 2. **사용자 정의 플러그인 저장소**에 아래 주소를 붙여 넣고 **+** 를 누른 뒤, 체크 표시가 켜져 있는지 확인하고 **저장**합니다.
 
 ```
-https://raw.githubusercontent.com/Dain-queen/DalamudPlugins/main/repo.json
+https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/repo.json
 ```
 
 3. `/xlplugins` → **모든 플러그인**에서 이름으로 검색해 설치합니다. 업데이트는 인스톨러의 **업데이트** 버튼으로 한 번에 됩니다.
