@@ -71,6 +71,45 @@ using (var asm = AssemblyDefinition.ReadAssembly(args[0], new ReaderParameters {
         Console.WriteLine($"패치함: Bozja::TryGetBozjaAction — GetRoleFromJob 결과를 JobRole.Tank({tank})로 고정");
     }
 
+    // 수정 1-2: Bozja.IsInBozja 가 델루브룸 레기나이(일반·영웅)에서 false 인 문제
+    //   원본: TerritoryIntendedUse == Bozja && (IsInFieldOperations || IsInFieldRaids)
+    //   델루브룸 레기나이는 지역 용도가 Bozja(48)가 아니라 대규모 레이드(52/53)라서 앞 조건에서 걸린다.
+    //   → 맨 앞에 "IsInFieldRaids 면 바로 true" 를 끼워 넣어 IsInFieldRaids || 원본 으로 만든다.
+    //   (ECommons 는 델루브룸·라쿠스 리토레 성채·달리아다를 FieldRaid 로 판정한다.
+    //    다른 대규모 레이드에서도 true 가 되지만 거기엔 로스트 액션이 없어 ActionReady 에서 걸러진다.)
+    var getter = bozja!.Properties.FirstOrDefault(p => p.Name == "IsInBozja")?.GetMethod;
+    if (getter is null || !getter.HasBody)
+    {
+        Console.Error.WriteLine("!! Bozja.IsInBozja 를 찾지 못함");
+        return 1;
+    }
+    var gil = getter.Body.Instructions;
+    var fieldRaidCall = gil.FirstOrDefault(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference m && m.Name == "get_IsInFieldRaids");
+    if (fieldRaidCall is null)
+    {
+        Console.Error.WriteLine("!! IsInBozja 안에서 IsInFieldRaids 호출을 찾지 못함");
+        return 1;
+    }
+    if (gil.Count >= 4 && gil[0].OpCode == OpCodes.Call && gil[0].Operand == fieldRaidCall.Operand
+        && (gil[1].OpCode == OpCodes.Brfalse || gil[1].OpCode == OpCodes.Brfalse_S))
+    {
+        Console.WriteLine("이미 패치됨: Bozja::get_IsInBozja");
+    }
+    else
+    {
+        var gproc = getter.Body.GetILProcessor();
+        getter.Body.SimplifyMacros();
+        var first = gil[0];
+        gproc.InsertBefore(first, gproc.Create(OpCodes.Call, (MethodReference)fieldRaidCall.Operand));
+        gproc.InsertBefore(first, gproc.Create(OpCodes.Brfalse, first));
+        gproc.InsertBefore(first, gproc.Create(OpCodes.Ldc_I4_1));
+        gproc.InsertBefore(first, gproc.Create(OpCodes.Ret));
+        getter.Body.OptimizeMacros();
+        Console.WriteLine("패치함: Bozja::get_IsInBozja — IsInFieldRaids || 원본 조건");
+        foreach (var i in gil)
+            Console.WriteLine($"    {i}");
+    }
+
     asm.Write(args[1]);
     Console.WriteLine($"저장: {args[1]}");
 }
