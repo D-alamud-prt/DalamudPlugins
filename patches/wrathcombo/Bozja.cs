@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using ECommons.DalamudServices;
+using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using ECommons.ExcelServices;
 using ECommons.GameHelpers;
 using WrathCombo.Data;
@@ -25,7 +28,7 @@ internal static partial class Bozja
     internal static readonly string[] Roles = ["Tank", "Healer", "DPS"];
 
     /// <summary>로스트 액션 하나: 상수 이름(= 프리셋 이름 뒷부분), 액션 ID, GCD 사이에만 쓸지, 조건.</summary>
-    internal sealed record LostDef(string Key, uint Action, bool Weave, Func<string, bool> Condition);
+    internal sealed record LostDef(string Key, uint Action, bool Weave, Func<string, bool> Condition, bool Item = false);
 
     private static bool Combat => InCombat();
     private static bool Hostile => HasBattleTarget();
@@ -92,8 +95,9 @@ internal static partial class Bozja
         new("LostDispel", LostDispel, false, _ => Hostile && !JustUsed(LostDispel, 15f)),
 
         // 아이템 (자동 포션·자동 에테르 효과가 없을 때)
-        new("ResistancePotionKit", ResistancePotionKit, false, _ => NoBuff(Buffs.Autopotion)),
-        new("ResistanceEtherKit", ResistanceEtherKit, false, _ => NoBuff(Buffs.Autoether)),
+        // 아이템은 연계 버튼에 끼워 넣어도 써지지 않아서, 로스트 보관함에서 직접 쓴다 (UseHolsterItem)
+        new("ResistancePotionKit", ResistancePotionKit, false, _ => NoBuff(Buffs.Autopotion), Item: true),
+        new("ResistanceEtherKit", ResistanceEtherKit, false, _ => NoBuff(Buffs.Autoether), Item: true),
 
         // 강화 유지 (버프가 없을 때)
         new("LostProtect2", LostProtect2, false, _ => NoBuff(Buffs.LostProtect2) && NoBuff(Buffs.LostProtect)),
@@ -150,6 +154,12 @@ internal static partial class Bozja
             if (def.Weave && !canWeave) continue;
             if (!On(P(role, def.Key))) continue;
             if (!EventFilter.Allows($"Bozja_{role}_{def.Key}")) continue;
+            if (def.Item)
+            {
+                // 버튼을 바꾸지 않고 보관함에서 바로 쓴 뒤, 연계는 그대로 진행
+                if (def.Condition(role)) TryUseHolsterItem(def.Action);
+                continue;
+            }
             if (!ActionReady(def.Action)) continue;
             if (!def.Condition(role)) continue;
 
@@ -158,5 +168,53 @@ internal static partial class Bozja
         }
 
         return false;
+    }
+
+    // ── 로스트 보관함 아이템 직접 사용 ─────────────────────────
+
+    private static readonly Dictionary<uint, DateTime> ItemTriedAt = new();
+    private static readonly Dictionary<uint, DateTime> ItemUsedAt = new();
+
+    private static void TryUseHolsterItem(uint actionId)
+    {
+        var now = DateTime.UtcNow;
+        // 쓴 뒤 60초는 다시 쓰지 않음 (효과 확인이 늦거나 틀려도 아이템을 낭비하지 않게)
+        if (ItemUsedAt.TryGetValue(actionId, out var used) && now - used < TimeSpan.FromSeconds(60)) return;
+        // 실패하면 2초 뒤 다시 (GCD·시전 중이면 안 써짐)
+        if (ItemTriedAt.TryGetValue(actionId, out var tried) && now - tried < TimeSpan.FromSeconds(2)) return;
+        if (LocalPlayer is not { } me || me.IsCasting) return;
+
+        ItemTriedAt[actionId] = now;
+        bool ok;
+        try { ok = UseHolsterItem(actionId); }
+        catch (Exception e)
+        {
+            Svc.Log.Warning($"[Bozja] 보관함 아이템 사용 실패 ({actionId}): {e.Message}");
+            return;
+        }
+        if (ok)
+        {
+            ItemUsedAt[actionId] = now;
+            Svc.Log.Information($"[Bozja] 보관함에서 사용: {actionId}");
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static unsafe bool UseHolsterItem(uint actionId)
+    {
+        var director = PublicContentBozja.GetInstance();
+        var state = PublicContentBozja.GetState();
+        if (director == null || state == null) return false;
+
+        var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.MYCTemporaryItem>();
+        var holster = state->HolsterActions;
+        for (var i = 0; i < holster.Length; i++)
+        {
+            var rowId = holster[i];
+            if (rowId == 0) continue;
+            if (sheet.GetRowOrDefault(rowId) is { } row && row.Action.RowId == actionId)
+                return director->UseFromHolster((uint)i, 0);
+        }
+        return false; // 보관함에 없음
     }
 }

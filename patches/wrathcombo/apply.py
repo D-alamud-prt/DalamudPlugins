@@ -87,8 +87,8 @@ ACTIONS = [
     ("LostBurst", "적을 대상으로 GCD 사이에 사용합니다."),
     ("LostRampage", "적을 대상으로 GCD 사이에 사용합니다."),
     # 아이템
-    ("ResistancePotionKit", "내 버프에 자동 포션 효과가 없을 때 사용합니다."),
-    ("ResistanceEtherKit", "내 버프에 자동 에테르 효과가 없을 때 사용합니다."),
+    ("ResistancePotionKit", "내 버프에 자동 포션 효과가 없을 때 로스트 보관함에서 바로 사용합니다. (연계 버튼은 바꾸지 않음, 사용 후 60초는 다시 안 씀)"),
+    ("ResistanceEtherKit", "내 버프에 자동 에테르 효과가 없을 때 로스트 보관함에서 바로 사용합니다. (연계 버튼은 바꾸지 않음, 사용 후 60초는 다시 안 씀)"),
 ]
 
 SUBS = [
