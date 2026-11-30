@@ -35,7 +35,7 @@ DLL = "WrathCombo.dll"
 KO_RES = "ko/WrathCombo.resources.dll"
 BUMP = 100
 # 패치 내용을 바꾸면 이 숫자를 올린다 → 같은 원본 버전이라도 다시 만든다
-PATCH_REV = 1
+PATCH_REV = 2
 
 
 def fetch(url: str) -> bytes:
@@ -137,7 +137,9 @@ def main() -> int:
         print(f"!! zip 안에서 매니페스트({new_manifest is not None}) 또는 {DLL}({DLL in names})을 찾지 못함", file=sys.stderr)
         return 1
 
-    ko = read_entry(src_zip, names[KO_RES]) if KO_RES in names else None
+    # puni.sh zip 은 경로 구분자가 역슬래시(ko\\WrathCombo.resources.dll)라서 정규화해서 찾고, 원래 이름 그대로 바꿔 끼운다
+    ko_name = next((n for n in names if n.replace("\\", "/") == KO_RES), None)
+    ko = read_entry(src_zip, names[ko_name]) if ko_name else None
     if ko is None:
         print(f"{KO_RES} 없음 — 옵션 이름은 바꾸지 않음")
     new_dll, new_ko = run_patcher(src_zip, read_entry(src_zip, names[DLL]), ko)
@@ -150,9 +152,9 @@ def main() -> int:
             f.write(data)
         files = {DLL: new_dll, manifest_name: new_manifest}
         if new_ko is not None:
-            files[KO_RES] = new_ko
+            files[ko_name] = new_ko
         for name, content in files.items():
-            path = os.path.join(tmp, *name.split("/"))
+            path = os.path.join(tmp, *name.split("/"))  # 역슬래시 이름은 그 이름 그대로의 파일로 만든다
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "wb") as f:
                 f.write(content)
