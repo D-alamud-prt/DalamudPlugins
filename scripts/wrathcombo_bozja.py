@@ -7,7 +7,7 @@
     (ko 리소스의 옵션 이름도 "보즈야 (모든 역할)"로 바꾼다.) → tools/WrathPatcher 참고
 
     원본과 내부 이름이 같으므로(설정 그대로 유지) Questionable 사본처럼 버전 앞자리에 100을 더한다.
-    (1.0.4.28 → 101.0.4.28)
+    (1.0.4.28 → 101.0.4.28xx, xx = PATCH_REV)
 
 GitHub Actions(.github/workflows/wrathcombo-bozja.yml)가 3시간마다 실행한다. .NET 8 SDK가 필요하다.
 직접 실행: DALAMUD_DIR=<Dalamud 배포본 폴더> python3 scripts/wrathcombo_bozja.py
@@ -34,8 +34,8 @@ INTERNAL = "WrathCombo"
 DLL = "WrathCombo.dll"
 KO_RES = "ko/WrathCombo.resources.dll"
 BUMP = 100
-# 패치 내용을 바꾸면 이 숫자를 올린다 → 같은 원본 버전이라도 다시 만든다
-PATCH_REV = 2
+# 패치 내용을 바꾸면 이 숫자를 올린다 → 같은 원본 버전이라도 다시 만들고, 버전 끝자리에 반영돼 인게임 업데이트가 뜬다
+PATCH_REV = 3
 
 
 def fetch(url: str) -> bytes:
@@ -49,6 +49,8 @@ def bump(version: str) -> str:
     while len(parts) < 4:
         parts.append(0)
     parts[0] += BUMP
+    # 끝자리 = 원본 끝자리 × 100 + PATCH_REV (1.0.4.28 → 101.0.4.2803). 패치만 고쳐도 버전이 올라가 업데이트가 뜬다.
+    parts[3] = parts[3] * 100 + PATCH_REV
     return ".".join(str(p) for p in parts[:4])
 
 
@@ -173,7 +175,7 @@ def main() -> int:
         "IsTestingExclusive": False,
         "Punchline": "Wrath Combo — 보즈야 기술 옵션을 힐러·딜러도 쓰게 고친 사본",
         "Description": (src.get("Description") or "")
-                       + f"\n\npuni.sh의 Wrath Combo {up_version}에서 보즈야 기술 로직의 역할 판정 한 곳만 고쳐"
+                       + f"\n\npuni.sh의 Wrath Combo {up_version}에서 보즈야 기술 로직의 역할 판정과 델루브룸 레기나이 지역 판정을 고쳐"
                          f" '보즈야 탱커' 옵션이 힐러·딜러에도 적용되게 했고(옵션 이름: 보즈야 (모든 역할)), 버전 번호를 {version}으로 올렸습니다."
                        + "\n원본이 업데이트되면 자동으로 따라 올라갑니다. 원본 소스: https://github.com/PunishXIV/WrathCombo (BSD-3-Clause)",
         "DownloadLinkInstall": link,

@@ -51,8 +51,9 @@ GitHub Actions(`Questionable CN 호환판 따라가기`)가 3시간마다 puni.s
 
 Wrath Combo의 보즈야 기술 로직(`Bozja.TryGetBozjaAction`)은 탱커 분기에만 구현돼 있고 힐러·딜러 분기는 비어 있습니다.
 그래서 이 메서드 안의 역할 판정(`GetRoleFromJob`) 결과만 탱커로 고정해, 기존 보즈야 옵션이 모든 역할에 적용되게 합니다.
+또 원본은 델루브룸 레기나이(일반·영웅)를 보즈야로 인식하지 못해서(지역 용도가 Bozja가 아니라 대규모 레이드) 거기서는 아예 동작하지 않았는데, `IsInBozja`에 "필드 레이드면 true"를 앞에 붙여 고쳤습니다.
 한국어 옵션 이름도 `보즈야 탱커` → `보즈야 (모든 역할)`로 바꿉니다. 내부 이름이 같아서 기존 설정은 그대로 이어집니다.
-패치는 `tools/WrathPatcher`(Mono.Cecil)가 하고, 버전은 앞자리에 100을 더합니다 (1.0.4.28 → 101.0.4.28).
+패치는 `tools/WrathPatcher`(Mono.Cecil)가 하고, 버전은 앞자리에 100을 더하고 끝자리에 패치 번호를 붙입니다 (1.0.4.28 → 101.0.4.2803, 03 = 패치 번호).
 GitHub Actions(`Wrath Combo 보즈야 전 역할판 따라가기`)가 3시간마다 puni.sh를 확인해서 원본이 업데이트되면 자동으로 따라 올립니다.
 원본 소스: https://github.com/PunishXIV/WrathCombo (BSD-3-Clause).
 
