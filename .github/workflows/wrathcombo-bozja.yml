@@ -1,0 +1,58 @@
+name: Wrath Combo 보즈야 전 역할판 따라가기
+
+# puni.sh의 Wrath Combo가 업데이트되면, 보즈야 옵션을 힐러·딜러도 쓰게 패치한 사본을 이 저장소에 올린다.
+# (보즈야 기술 로직이 탱커 분기에만 구현돼 있는 문제 수정)
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wrathcombo-bozja
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Dalamud 참조 DLL 받기 (패치 저장용)
+        run: |
+          mkdir -p "$RUNNER_TEMP/dalamud"
+          curl -SfL --retry 3 https://raw.githubusercontent.com/goatcorp/dalamud-distrib/main/latest.zip -o "$RUNNER_TEMP/dalamud.zip"
+          unzip -q "$RUNNER_TEMP/dalamud.zip" -d "$RUNNER_TEMP/dalamud"
+
+      - name: Wrath Combo 새 버전 확인 및 패치
+        env:
+          DALAMUD_DIR: ${{ runner.temp }}/dalamud
+        run: python3 scripts/wrathcombo_bozja.py
+
+      - name: 바뀌었으면 올리기
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain plugins/WrathCombo)" ]; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ver=$(python3 -c "import json;print(next(e['AssemblyVersion'] for e in json.load(open('repo.json',encoding='utf-8-sig')) if e['InternalName']=='WrathCombo'))")
+          git add repo.json plugins/WrathCombo/latest.zip
+          git commit -m "Wrath Combo 보즈야 전 역할판 ${ver}"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

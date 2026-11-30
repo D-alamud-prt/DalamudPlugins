@@ -29,6 +29,7 @@ https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/repo.json
 | InstantTeleport | 돌발·비상 임무·NPC·에테라이트로 이동, 자동 모드(자동 이동·돌발 자동 공격) |
 | vnavmesh CN | AtmoOmen의 vnavmesh CN 사본 (아래 참고) |
 | Questionable (vnavmesh CN 호환) | puni.sh Questionable에서 vnavmesh CN도 인식하게 한 곳만 고친 사본 (아래 참고) |
+| Wrath Combo (보즈야 전 역할) | puni.sh Wrath Combo에서 보즈야 기술 옵션을 힐러·딜러도 쓰게 한 곳만 고친 사본 (아래 참고) |
 
 ### vnavmesh CN
 
@@ -46,10 +47,19 @@ Questionable은 vnavmesh를 **표시 이름**(`Name == "vnavmesh"`)으로 찾습
 GitHub Actions(`Questionable CN 호환판 따라가기`)가 3시간마다 puni.sh를 확인해서 원본이 업데이트되면 자동으로 따라 올립니다.
 원본 소스: https://github.com/PunishXIV/Questionable (AGPL-3.0). 패치 도구 소스는 이 저장소에 있습니다.
 
+### Wrath Combo (보즈야 전 역할)
+
+Wrath Combo의 보즈야 기술 로직(`Bozja.TryGetBozjaAction`)은 탱커 분기에만 구현돼 있고 힐러·딜러 분기는 비어 있습니다.
+그래서 이 메서드 안의 역할 판정(`GetRoleFromJob`) 결과만 탱커로 고정해, 기존 보즈야 옵션이 모든 역할에 적용되게 합니다.
+한국어 옵션 이름도 `보즈야 탱커` → `보즈야 (모든 역할)`로 바꿉니다. 내부 이름이 같아서 기존 설정은 그대로 이어집니다.
+패치는 `tools/WrathPatcher`(Mono.Cecil)가 하고, 버전은 앞자리에 100을 더합니다 (1.0.4.28 → 101.0.4.28).
+GitHub Actions(`Wrath Combo 보즈야 전 역할판 따라가기`)가 3시간마다 puni.sh를 확인해서 원본이 업데이트되면 자동으로 따라 올립니다.
+원본 소스: https://github.com/PunishXIV/WrathCombo (BSD-3-Clause).
+
 ## 갱신 (관리용)
 
 각 플러그인 비공개 저장소의 최신 Releases zip 을 받아 `plugins/` 와 `repo.json` 을 다시 만듭니다.
-스크립트가 관리하지 않는 항목(vnavmesh CN, Questionable)과 이번에 릴리스를 못 읽은 항목은 기존 `repo.json` 내용을 그대로 남깁니다.
+스크립트가 관리하지 않는 항목(vnavmesh CN, Questionable, Wrath Combo)과 이번에 릴리스를 못 읽은 항목은 기존 `repo.json` 내용을 그대로 남깁니다.
 
 ```
 python3 scripts/sync.py
