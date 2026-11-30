@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using ECommons.GameHelpers;
+using WrathCombo.Data;
+using static WrathCombo.CustomComboNS.Functions.CustomComboFunctions;
+using static WrathCombo.CustomComboNS.Functions.Jobs;
+using ContentHelper = ECommons.GameHelpers;
+using IntendedUse = ECommons.ExcelServices.TerritoryIntendedUseEnum;
+using WrathCombo.Extensions;
+
+namespace WrathCombo.Combos.PvE;
+
+// D-alamud-prt 패치판 (DalamudPlugins/patches/wrathcombo/Bozja.cs 로 덮어씀)
+// - 탱커 / 힐러 / 딜러 별로 보즈야 옵션 구간을 나누고, 로스트 액션 전부를 옵션으로 넣었다.
+// - 델루브룸 레기나이(지역 용도가 대규모 레이드)에서도 동작하게 IsInBozja 를 고쳤다.
+internal static partial class Bozja
+{
+    /// In Bozja (in the field or a field raid such as Delubrum Reginae).
+    public static bool IsInBozja =>
+        ContentCheck.IsInFieldRaids ||
+        (ContentHelper.Content.TerritoryIntendedUse == IntendedUse.Bozja && ContentCheck.IsInFieldOperations);
+
+    internal static readonly string[] Roles = ["Tank", "Healer", "DPS"];
+
+    /// <summary>로스트 액션 하나: 상수 이름(= 프리셋 이름 뒷부분), 액션 ID, GCD 사이에만 쓸지, 조건.</summary>
+    internal sealed record LostDef(string Key, uint Action, bool Weave, Func<string, bool> Condition);
+
+    private static bool Combat => InCombat();
+    private static bool Hostile => HasBattleTarget();
+    private static bool NoBuff(ushort id) => !LocalPlayer.HasStatus(id);
+    private static bool TargetNoDebuff(ushort id) => Hostile && !HasStatusEffect(id, CurrentTarget, true);
+    private static bool HpBelow(string role, string key) => PlayerHealthPercentageHp() <= Config.Health(role, key);
+    private static bool TargetDead => HasTarget() && GetTargetHPPercent() == 0 && !HasStatusEffect(RoleActions.Magic.Buffs.Raise, CurrentTarget, true);
+
+    /// 우선순위 순서. 조건은 ActionReady(장착·재사용 가능) 이후에 본다.
+    internal static readonly LostDef[] LostActions =
+    [
+        // 이동·전투 밖
+        new("LostStealth", LostStealth, false, _ => !Combat),
+        new("LostImpetus", LostImpetus, false, _ => !Combat && IsMoving()),
+        new("LostPerception", LostPerception, false, _ => !Combat),
+
+        // 위급 회복·부활
+        new("LostReraise", LostReraise, false, r => !LocalPlayer.HasStatus(Buffs.Reraise) && HpBelow(r, "LostReraise")),
+        new("LostFullCure", LostFullCure, false, r => Combat && HpBelow(r, "LostFullCure")),
+        new("LostAethershield", LostAethershield, true, r => Combat && NoBuff(Buffs.LostAethershield) && HpBelow(r, "LostAethershield")),
+        new("LostCure4", LostCure4, true, r => HpBelow(r, "LostCure4")),
+        new("LostCure2", LostCure2, true, r => HpBelow(r, "LostCure2")),
+        new("LostCure3", LostCure3, false, r => HpBelow(r, "LostCure3")),
+        new("LostCure", LostCure, false, r => HpBelow(r, "LostCure")),
+        new("LostArise", LostArise, false, _ => TargetDead),
+        new("LostSacrifice", LostSacrifice, false, _ => TargetDead),
+
+        // 전투 버프·공격 (GCD 사이)
+        new("LostFocus", LostFocus, true, _ => Combat && Hostile),
+        new("LostFontOfPower", LostFontOfPower, true, _ => Combat && Hostile),
+        new("LostFontOfMagic", LostFontOfMagic, true, _ => Combat && Hostile && NoBuff(Buffs.LostFontOfMagic)),
+        new("LostFontOfSkill", LostFontOfSkill, true, _ => Combat),
+        new("LostChainspell", LostChainspell, true, _ => Combat && Hostile && NoBuff(Buffs.LostChainspell)),
+        new("LostDervish", LostDervish, true, _ => Combat && NoBuff(Buffs.LostDervish)),
+        new("LostSwift", LostSwift, true, _ => Combat && NoBuff(Buffs.LostSwift)),
+        new("LostExcellence", LostExcellence, true, _ => Combat && NoBuff(Buffs.LostExcellence)),
+        new("LostBloodRage", LostBloodRage, true, _ => Combat && NoBuff(Buffs.LostBloodRage) && NoBuff(Buffs.BloodRush)),
+        new("LostManawall", LostManawall, true, _ => Combat && NoBuff(Buffs.LostManawall)),
+        new("LostIncense", LostIncense, true, _ => Combat && Hostile),
+        new("Mimic", Mimic, true, _ => Combat && Hostile),
+        new("LostSlash", LostSlash, true, _ => Hostile),
+        new("LostFairTrade", LostFairTrade, true, _ => Hostile),
+        new("LostAssassination", LostAssassination, true, _ => Hostile),
+        new("LostRampage", LostRampage, true, _ => Hostile),
+        new("LostBurst", LostBurst, true, _ => Hostile),
+        new("LostRendArmor", LostRendArmor, true, _ => TargetNoDebuff(Debuffs.LostRendArmor)),
+        new("BannerOfNobleEnds", BannerOfNobleEnds, true, r => Combat && Hostile && PowerOk(r, "PowerEnds")),
+        new("BannerOfHonoredSacrifice", BannerOfHonoredSacrifice, true, r => Combat && Hostile && PowerOk(r, "PowerSacrifice")),
+        // 배너는 겹쳐 쓰면 중첩이 쌓여 상위 효과가 되므로, 상위 효과가 없을 때 계속 쓴다 (원본 Honed Acuity 와 같은 방식)
+        new("BannerOfHonedAcuity", BannerOfHonedAcuity, true, _ => Combat && NoBuff(Buffs.BannerOfTranscendentFinesse)),
+        new("BannerOfTirelessConviction", BannerOfTirelessConviction, true, _ => Combat && NoBuff(Buffs.BannerOfUnyieldingDefense)),
+        new("BannerOfFirmResolve", BannerOfFirmResolve, true, _ => Combat && NoBuff(Buffs.BannerOfUnyieldingDefense)),
+        new("BannerOfSolemnClarity", BannerOfSolemnClarity, true, _ => Combat && NoBuff(Buffs.BannerOfLimitlessGrace)),
+
+        // GCD 공격·약화
+        new("LostDeath", LostDeath, false, _ => Hostile),
+        new("LostFlareStar", LostFlareStar, false, _ => TargetNoDebuff(Debuffs.LostFlareStar)),
+        new("LostSeraphStrike", LostSeraphStrike, false, _ => Hostile),
+        new("LostParalyze3", LostParalyze3, false, _ => Hostile && !JustUsed(LostParalyze3, 60f)),
+        new("LostBanish3", LostBanish3, false, _ => Hostile && !JustUsed(LostBanish3, 30f)),
+        new("LostDispel", LostDispel, false, _ => Hostile && !JustUsed(LostDispel, 15f)),
+
+        // 강화 유지 (버프가 없을 때)
+        new("LostProtect2", LostProtect2, false, _ => NoBuff(Buffs.LostProtect2) && NoBuff(Buffs.LostProtect)),
+        new("LostProtect", LostProtect, false, _ => NoBuff(Buffs.LostProtect) && NoBuff(Buffs.LostProtect2)),
+        new("LostShell2", LostShell2, false, _ => NoBuff(Buffs.LostShell2) && NoBuff(Buffs.LostShell)),
+        new("LostShell", LostShell, false, _ => NoBuff(Buffs.LostShell) && NoBuff(Buffs.LostShell2)),
+        new("LostBravery", LostBravery, false, _ => NoBuff(Buffs.LostBravery)),
+        new("LostBubble", LostBubble, false, _ => NoBuff(Buffs.LostBubble)),
+        new("LostReflect", LostReflect, false, _ => NoBuff(Buffs.LostReflect)),
+        new("LostStoneskin2", LostStoneskin2, false, _ => Combat && !JustUsed(LostStoneskin2, 30f)),
+        new("LostStoneskin", LostStoneskin, false, _ => Combat && !JustUsed(LostStoneskin, 30f)),
+        new("LostSpellforge", LostSpellforge, false, _ => NoBuff(Buffs.LostSpellforge) && NoBuff(Buffs.LostSteelsting)),
+        new("LostSteelsting", LostSteelsting, false, _ => NoBuff(Buffs.LostSpellforge) && NoBuff(Buffs.LostSteelsting)),
+    ];
+
+    // 배너 하위 옵션: "로스트 힘의 원천 상태일 때만"
+    private static bool PowerOk(string role, string sub) =>
+        !On(P(role, sub)) || JustUsed(LostFontOfPower, 5f) || LocalPlayer.HasStatus(Buffs.LostFontOfPower);
+
+    private static readonly Dictionary<string, Preset?> PresetCache = new();
+
+    /// "Bozja_{역할}_{이름}" 프리셋 (key 가 null 이면 역할 루트 "Bozja_{역할}"). 없으면 null.
+    internal static Preset? P(string role, string? key)
+    {
+        var name = key is null ? $"Bozja_{role}" : $"Bozja_{role}_{key}";
+        lock (PresetCache)
+        {
+            if (!PresetCache.TryGetValue(name, out var p))
+                PresetCache[name] = p = Enum.TryParse<Preset>(name, out var parsed) ? parsed : null;
+            return p;
+        }
+    }
+
+    private static bool On(Preset? p) => p is { } x && IsEnabled(x);
+
+    internal static string RoleOf(Job job) => GetRoleFromJob(job) switch
+    {
+        JobRole.Tank => "Tank",
+        JobRole.Healer => "Healer",
+        JobRole.MeleeDPS or JobRole.RangedDPS or JobRole.MagicalDPS => "DPS",
+        _ => "",
+    };
+
+    public static bool TryGetBozjaAction(ref uint actionID)
+    {
+        if (!IsInBozja) return false;
+
+        var role = RoleOf(Player.Job);
+        if (role == "" || !On(P(role, null))) return false;
+
+        var canWeave = CanWeave();
+        foreach (var def in LostActions)
+        {
+            if (def.Weave && !canWeave) continue;
+            if (!On(P(role, def.Key))) continue;
+            if (!ActionReady(def.Action)) continue;
+            if (!def.Condition(role)) continue;
+
+            actionID = def.Action;
+            return true;
+        }
+
+        return false;
+    }
+}

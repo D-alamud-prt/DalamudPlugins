@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Wrath Combo(puni.sh)의 새 버전을 받아, 보즈야 옵션을 힐러·딜러도 쓰게 패치한 사본을 이 저장소에 올린다.
+"""Wrath Combo(puni.sh)의 새 버전이 나오면, 같은 버전 소스에 보즈야 패치를 적용해 빌드한 사본을 이 저장소에 올린다.
 
-왜: Wrath Combo의 보즈야 기술 로직(Bozja.TryGetBozjaAction)은 탱커 분기에만 내용이 있고
-    힐러·딜러 분기는 비어 있다. 그래서 "보즈야 탱커" 옵션을 켜도 탱커가 아니면 아무것도 안 쓴다.
-    WrathCombo.dll에서 그 메서드의 역할 판정 결과만 '탱커'로 고정해서, 같은 옵션이 모든 역할에 적용되게 한다.
-    (ko 리소스의 옵션 이름도 "보즈야 (모든 역할)"로 바꾼다.) → tools/WrathPatcher 참고
+패치 내용 (patches/wrathcombo/apply.py):
+  - 보즈야 옵션을 탱커 / 힐러 / 딜러 구간으로 나누고, 로스트 액션 전부를 옵션으로 넣는다.
+  - 델루브룸 레기나이(지역 용도가 대규모 레이드)에서도 보즈야로 인식하게 고친다.
 
-    원본과 내부 이름이 같으므로(설정 그대로 유지) Questionable 사본처럼 버전 앞자리에 100을 더한다.
-    (1.0.4.28 → 101.0.4.28xx, xx = PATCH_REV)
+방법: PunishXIV/WrathCombo 의 버전 태그(예: 1.0.4.28)를 받아 apply.py 로 소스를 고치고 dotnet 으로 빌드한 뒤,
+      puni.sh 원본 zip 에서 빌드 결과와 이름이 같은 파일(WrathCombo.dll, 리소스 dll 등)만 바꿔 끼운다.
+      원본과 내부 이름이 같으므로(설정 그대로 유지) 버전 앞자리에 100을 더하고 끝자리에 패치 번호를 붙인다.
+      (1.0.4.28 → 101.0.4.28xx, xx = PATCH_REV)
 
-GitHub Actions(.github/workflows/wrathcombo-bozja.yml)가 3시간마다 실행한다. .NET 8 SDK가 필요하다.
+GitHub Actions(.github/workflows/wrathcombo-bozja.yml)가 3시간마다 실행한다. .NET 10 SDK, git 이 필요하다.
 직접 실행: DALAMUD_DIR=<Dalamud 배포본 폴더> python3 scripts/wrathcombo_bozja.py
 """
 import io
@@ -31,11 +32,11 @@ PUBLIC_REPO = "DalamudPlugins"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{PUBLIC_REPO}/main"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INTERNAL = "WrathCombo"
+SOURCE = "https://github.com/PunishXIV/WrathCombo"
 DLL = "WrathCombo.dll"
-KO_RES = "ko/WrathCombo.resources.dll"
 BUMP = 100
 # 패치 내용을 바꾸면 이 숫자를 올린다 → 같은 원본 버전이라도 다시 만들고, 버전 끝자리에 반영돼 인게임 업데이트가 뜬다
-PATCH_REV = 3
+PATCH_REV = 4
 
 
 def fetch(url: str) -> bytes:
@@ -61,39 +62,20 @@ def read_entry(z: zipfile.ZipFile, info: zipfile.ZipInfo) -> bytes:
     return data
 
 
-def run_patcher(src_zip: zipfile.ZipFile, dll: bytes, ko: bytes | None) -> tuple[bytes, bytes | None]:
-    with tempfile.TemporaryDirectory() as tmp:
-        refs = os.path.join(tmp, "refs")
-        for info in src_zip.infolist():  # 같이 들어있는 ECommons 등 참조 DLL
-            if info.is_dir():
-                continue
-            path = os.path.join(refs, *info.filename.split("/"))
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            try:
-                content = read_entry(src_zip, info)
-            except RuntimeError as e:
-                print(f"참조용 압축 해제 건너뜀: {e}")
-                continue
-            with open(path, "wb") as f:
-                f.write(content)
-        args = [os.path.join(tmp, "in.dll"), os.path.join(tmp, "out.dll")]
-        with open(args[0], "wb") as f:
-            f.write(dll)
-        if ko is not None:
-            args += [os.path.join(tmp, "in.ko.dll"), os.path.join(tmp, "out.ko.dll")]
-            with open(args[2], "wb") as f:
-                f.write(ko)
-        ref_dirs = [refs] + [d for d in os.environ.get("DALAMUD_DIR", "").split(os.pathsep) if d]
-        env = dict(os.environ, WRATH_REF_DIRS=os.pathsep.join(ref_dirs))
-        project = os.path.join(ROOT, "tools", "WrathPatcher")
-        subprocess.run(["dotnet", "run", "-c", "Release", "--project", project, "--", *args], check=True, env=env)
-        with open(args[1], "rb") as f:
-            new_dll = f.read()
-        new_ko = None
-        if ko is not None:
-            with open(args[3], "rb") as f:
-                new_ko = f.read()
-        return new_dll, new_ko
+def build(version: str, tmp: str) -> str:
+    """원본 버전 태그 소스를 받아 패치하고 빌드한다. 빌드 결과 폴더를 돌려준다."""
+    src = os.path.join(tmp, "src")
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", version, "--recurse-submodules",
+                    "--shallow-submodules", SOURCE, src], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "patches", "wrathcombo", "apply.py"), src], check=True)
+    dalamud = os.environ.get("DALAMUD_DIR", "")
+    if not dalamud:
+        raise RuntimeError("DALAMUD_DIR(Dalamud 배포본 폴더)가 필요함")
+    out = os.path.join(tmp, "out")
+    subprocess.run(["dotnet", "build", os.path.join(src, "WrathCombo", "WrathCombo.csproj"), "-c", "Release",
+                    f"-p:DalamudLibPath={dalamud.rstrip('/')}/", f"-p:OutputPath={out}/", "-nologo", "-v:minimal"],
+                   check=True)
+    return out
 
 
 def main() -> int:
@@ -139,28 +121,36 @@ def main() -> int:
         print(f"!! zip 안에서 매니페스트({new_manifest is not None}) 또는 {DLL}({DLL in names})을 찾지 못함", file=sys.stderr)
         return 1
 
-    # puni.sh zip 은 경로 구분자가 역슬래시(ko\\WrathCombo.resources.dll)라서 정규화해서 찾고, 원래 이름 그대로 바꿔 끼운다
-    ko_name = next((n for n in names if n.replace("\\", "/") == KO_RES), None)
-    ko = read_entry(src_zip, names[ko_name]) if ko_name else None
-    if ko is None:
-        print(f"{KO_RES} 없음 — 옵션 이름은 바꾸지 않음")
-    new_dll, new_ko = run_patcher(src_zip, read_entry(src_zip, names[DLL]), ko)
-
-    # 원본 zip 을 다시 압축하지 않고 바꾼 항목만 끼워 넣는다 (나머지는 바이트 그대로).
-    os.makedirs(os.path.dirname(zip_path), exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
+        out = build(up_version, tmp)
+
+        # 원본 zip 을 다시 압축하지 않고, 빌드 결과에 같은 이름이 있는 항목만 바꿔 끼운다.
+        # (puni.sh zip 은 경로 구분자가 역슬래시라 원래 이름 그대로의 파일을 만들어 zip 에 넣는다)
+        files = {manifest_name: new_manifest}
+        for name, info in names.items():
+            if info.is_dir() or name == manifest_name:
+                continue
+            built = os.path.join(out, *name.replace("\\", "/").split("/"))
+            if os.path.isfile(built):
+                with open(built, "rb") as f:
+                    files[name] = f.read()
+        if DLL not in files:
+            print(f"!! 빌드 결과에 {DLL} 없음", file=sys.stderr)
+            return 1
+        print("바꾼 항목:", ", ".join(sorted(files)))
+
+        os.makedirs(os.path.dirname(zip_path), exist_ok=True)
+        pack = os.path.join(tmp, "pack")
+        os.makedirs(pack)
         out_zip = os.path.join(tmp, "out.zip")
         with open(out_zip, "wb") as f:
             f.write(data)
-        files = {DLL: new_dll, manifest_name: new_manifest}
-        if new_ko is not None:
-            files[ko_name] = new_ko
         for name, content in files.items():
-            path = os.path.join(tmp, *name.split("/"))  # 역슬래시 이름은 그 이름 그대로의 파일로 만든다
+            path = os.path.join(pack, *name.split("/"))
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "wb") as f:
                 f.write(content)
-        subprocess.run(["zip", "-q", "-X", out_zip, *files.keys()], cwd=tmp, check=True)
+        subprocess.run(["zip", "-q", "-X", out_zip, *files.keys()], cwd=pack, check=True)
         with open(out_zip, "rb") as f:
             result = f.read()
     with open(zip_path, "wb") as f:
@@ -173,10 +163,10 @@ def main() -> int:
         "AssemblyVersion": version,
         "TestingAssemblyVersion": version,
         "IsTestingExclusive": False,
-        "Punchline": "Wrath Combo — 보즈야 기술 옵션을 힐러·딜러도 쓰게 고친 사본",
+        "Punchline": "Wrath Combo — 보즈야 로스트 액션을 탱커·힐러·딜러별로 전부 쓸 수 있게 고친 사본",
         "Description": (src.get("Description") or "")
-                       + f"\n\npuni.sh의 Wrath Combo {up_version}에서 보즈야 기술 로직의 역할 판정과 델루브룸 레기나이 지역 판정을 고쳐"
-                         f" '보즈야 탱커' 옵션이 힐러·딜러에도 적용되게 했고(옵션 이름: 보즈야 (모든 역할)), 버전 번호를 {version}으로 올렸습니다."
+                       + f"\n\nWrath Combo {up_version} 소스에 보즈야 패치를 적용해 빌드했습니다: 보즈야 옵션을 탱커/힐러/딜러 구간으로 나누고"
+                         f" 로스트 액션 전부를 옵션으로 넣었으며, 델루브룸 레기나이에서도 동작하게 고쳤습니다. 버전 {version}."
                        + "\n원본이 업데이트되면 자동으로 따라 올라갑니다. 원본 소스: https://github.com/PunishXIV/WrathCombo (BSD-3-Clause)",
         "DownloadLinkInstall": link,
         "DownloadLinkUpdate": link,

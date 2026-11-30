@@ -1,7 +1,7 @@
 name: Wrath Combo 보즈야 전 역할판 따라가기
 
-# puni.sh의 Wrath Combo가 업데이트되면, 보즈야 옵션을 힐러·딜러도 쓰게 패치한 사본을 이 저장소에 올린다.
-# (보즈야 기술 로직이 탱커 분기에만 구현돼 있는 문제 수정)
+# puni.sh의 Wrath Combo가 업데이트되면, 보즈야 패치를 적용해 빌드한 사본을 이 저장소에 올린다.
+# (탱커·힐러·딜러 구간, 로스트 액션 전부, 델루브룸 레기나이 인식 — 소스에 patches/wrathcombo 적용 후 빌드)
 
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Dalamud 참조 DLL 받기 (패치 저장용)
         run: |
