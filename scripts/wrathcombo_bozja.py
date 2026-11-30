@@ -36,7 +36,7 @@ SOURCE = "https://github.com/PunishXIV/WrathCombo"
 DLL = "WrathCombo.dll"
 BUMP = 100
 # 패치 내용을 바꾸면 이 숫자를 올린다 → 같은 원본 버전이라도 다시 만들고, 버전 끝자리에 반영돼 인게임 업데이트가 뜬다
-PATCH_REV = 4
+PATCH_REV = 5
 
 
 def fetch(url: str) -> bytes:

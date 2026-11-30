@@ -13,6 +13,7 @@ namespace WrathCombo.Combos.PvE;
 
 // D-alamud-prt 패치판 (DalamudPlugins/patches/wrathcombo/Bozja.cs 로 덮어씀)
 // - 탱커 / 힐러 / 딜러 별로 보즈야 옵션 구간을 나누고, 로스트 액션 전부를 옵션으로 넣었다.
+// - 로스트 액션마다 "특정 돌발/비상 임무에서만 사용" 목록을 둘 수 있다 (Bozja_Config.cs EventFilter).
 // - 델루브룸 레기나이(지역 용도가 대규모 레이드)에서도 동작하게 IsInBozja 를 고쳤다.
 internal static partial class Bozja
 {
@@ -141,6 +142,7 @@ internal static partial class Bozja
         {
             if (def.Weave && !canWeave) continue;
             if (!On(P(role, def.Key))) continue;
+            if (!Config.EventFilter.Allows($"Bozja_{role}_{def.Key}")) continue;
             if (!ActionReady(def.Action)) continue;
             if (!def.Condition(role)) continue;
 
