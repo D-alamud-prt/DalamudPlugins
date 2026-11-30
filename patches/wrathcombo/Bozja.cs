@@ -30,6 +30,9 @@ internal static partial class Bozja
     private static bool Combat => InCombat();
     private static bool Hostile => HasBattleTarget();
     private static bool NoBuff(ushort id) => !LocalPlayer.HasStatus(id);
+    /// 효과가 없거나 남은 시간이 seconds 이하
+    private static bool BuffEnding(ushort id, float seconds) =>
+        !LocalPlayer.HasStatus(id, out var st) || st is null || st.RemainingTime <= seconds;
     private static bool TargetNoDebuff(ushort id) => Hostile && !HasStatusEffect(id, CurrentTarget, true);
     private static bool HpBelow(string role, string key) => PlayerHealthPercentageHp() <= Config.Health(role, key);
     private static bool TargetDead => HasTarget() && GetTargetHPPercent() == 0 && !HasStatusEffect(RoleActions.Magic.Buffs.Raise, CurrentTarget, true);
@@ -95,7 +98,7 @@ internal static partial class Bozja
         new("LostShell", LostShell, false, _ => NoBuff(Buffs.LostShell) && NoBuff(Buffs.LostShell2)),
         new("LostBravery", LostBravery, false, _ => NoBuff(Buffs.LostBravery)),
         new("LostBubble", LostBubble, false, _ => NoBuff(Buffs.LostBubble)),
-        new("LostReflect", LostReflect, false, _ => NoBuff(Buffs.LostReflect)),
+        new("LostReflect", LostReflect, false, _ => BuffEnding(Buffs.LostReflect, 3f)),
         new("LostStoneskin2", LostStoneskin2, false, _ => Combat && !JustUsed(LostStoneskin2, 30f)),
         new("LostStoneskin", LostStoneskin, false, _ => Combat && !JustUsed(LostStoneskin, 30f)),
         new("LostSpellforge", LostSpellforge, false, _ => NoBuff(Buffs.LostSpellforge) && NoBuff(Buffs.LostSteelsting)),

@@ -62,7 +62,7 @@ ACTIONS = [
     ("LostSteelsting", "마법검/강철검 효과가 없을 때 사용합니다."),
     ("LostProtect", "프로테스 효과가 없을 때 사용합니다."),
     ("LostShell", "셸 효과가 없을 때 사용합니다."),
-    ("LostReflect", "효과가 없을 때 사용합니다."),
+    ("LostReflect", "효과가 없거나 남은 시간이 3초 이하일 때 사용합니다."),
     ("LostStoneskin", "전투 중 30초마다 사용합니다."),
     ("LostBravery", "효과가 없을 때 사용합니다."),
     ("LostAethershield", "전투 중 효과가 없고 내 HP가 설정값 이하일 때 GCD 사이에 사용합니다."),
