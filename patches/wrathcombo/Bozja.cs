@@ -142,7 +142,7 @@ internal static partial class Bozja
         {
             if (def.Weave && !canWeave) continue;
             if (!On(P(role, def.Key))) continue;
-            if (!Config.EventFilter.Allows($"Bozja_{role}_{def.Key}")) continue;
+            if (!EventFilter.Allows($"Bozja_{role}_{def.Key}")) continue;
             if (!ActionReady(def.Action)) continue;
             if (!def.Condition(role)) continue;
 
