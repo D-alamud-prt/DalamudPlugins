@@ -1,5 +1,34 @@
 [
   {
+    "Author": "Dain-queen",
+    "Name": "InstantTeleport",
+    "InternalName": "InstantTeleport",
+    "AssemblyVersion": "1.7.2.1",
+    "Description": "현재 지역의 돌발 임무, 비상 임무(초승달 섬·보즈야 등), 지도 표식(에테라이트·NPC·출입구), 주변 NPC·오브젝트, 지도 깃발, 대상, 마우스 위치, 직접 저장한 지점으로 바로 순간이동합니다.\n특수 인스턴스(초승달 섬, 남부 보즈야 전선, 에우레카 등)에서도 동작합니다.\n명령어: /itp (창 열기), /itp help (명령어 목록)",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "teleport",
+      "순간이동",
+      "텔레포",
+      "fate",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "돌발 임무·비상 임무·NPC·에테라이트·깃발 위치로 바로 순간이동 (특수 인스턴스 포함)",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
+    "TestingAssemblyVersion": "1.7.2.1",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1796019603,
+    "Changelog": "- 지름길: 바르데니스 전초지처럼 에테라이트에서 4~5y 떨어져 멈추면 말이 안 걸려 메뉴가 안 열리던 문제 수정.\r\n  - 에테라이트 앞 2.5y까지 붙어서 멈춥니다.\r\n  - 그래도 말 걸기가 안 되면 1.5y까지 한 번 더 붙은 뒤 다시 말을 겁니다."
+  },
+  {
     "Author": "RainStrom",
     "Name": "NoSolicitingKR",
     "InternalName": "NoSolicitingKR",
@@ -258,35 +287,6 @@
     "IsTestingExclusive": false,
     "LastUpdate": 1795318585,
     "Changelog": "- 탈것을 탄 채 대상에게 스킬을 쓰면 게임이 꺼지던 문제 수정. 사거리 확인을 게임 함수 대신 거리 계산으로 바꿨습니다. (시야 확인은 빠졌습니다.)"
-  },
-  {
-    "Author": "D-alamud-prt",
-    "Name": "InstantTeleport",
-    "InternalName": "InstantTeleport",
-    "AssemblyVersion": "1.7.2.0",
-    "Description": "현재 지역의 돌발 임무, 비상 임무(초승달 섬·보즈야 등), 지도 표식(에테라이트·NPC·출입구), 주변 NPC·오브젝트, 지도 깃발, 대상, 마우스 위치, 직접 저장한 지점으로 바로 순간이동합니다.\n특수 인스턴스(초승달 섬, 남부 보즈야 전선, 에우레카 등)에서도 동작합니다.\n명령어: /itp (창 열기), /itp help (명령어 목록)",
-    "ApplicableVersion": "any",
-    "Tags": [
-      "teleport",
-      "순간이동",
-      "텔레포",
-      "fate",
-      "utility"
-    ],
-    "DalamudApiLevel": 15,
-    "LoadRequiredState": 0,
-    "LoadSync": false,
-    "CanUnloadAsync": false,
-    "LoadPriority": 0,
-    "Punchline": "돌발 임무·비상 임무·NPC·에테라이트·깃발 위치로 바로 순간이동 (특수 인스턴스 포함)",
-    "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
-    "TestingAssemblyVersion": "1.7.2.0",
-    "IsTestingExclusive": false,
-    "LastUpdate": 1795727809,
-    "Changelog": "- 지름길(데존 → 데존석 → 에테라이트) 동작 수정.\r\n  - 탈것에 탄 채로 에테라이트에 말을 걸어 메뉴가 안 열리던 문제: 먼저 탈것에서 내린 뒤 말을 겁니다. 데존을 쓰기 전에도 내립니다.\r\n  - 데존이 바로 안 눌리면(이동 직후 등) 몇 번 다시 누르고, 그래도 안 되면 데존석, 그것도 안 되면 가장 가까운 에테라이트로 가는 순서대로 넘어갑니다.\r\n  - 에테라이트 메뉴를 기다리는 시간을 12초로 늘리고, 2초마다 다시 말을 겁니다.\r\n  - 각 단계를 로그에 남깁니다 (`/xllog`에서 \"[지름길]\"로 검색)."
   },
   {
     "Name": "vnavmesh CN",
