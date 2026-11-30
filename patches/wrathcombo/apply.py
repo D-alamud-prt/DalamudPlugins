@@ -86,6 +86,9 @@ ACTIONS = [
     ("LostSeraphStrike", "적을 대상으로 사용 가능할 때 사용합니다."),
     ("LostBurst", "적을 대상으로 GCD 사이에 사용합니다."),
     ("LostRampage", "적을 대상으로 GCD 사이에 사용합니다."),
+    # 아이템
+    ("ResistancePotionKit", "내 버프에 자동 포션 효과가 없을 때 사용합니다."),
+    ("ResistanceEtherKit", "내 버프에 자동 에테르 효과가 없을 때 사용합니다."),
 ]
 
 SUBS = [

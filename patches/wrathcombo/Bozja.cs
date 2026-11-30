@@ -91,6 +91,10 @@ internal static partial class Bozja
         new("LostBanish3", LostBanish3, false, _ => Hostile && !JustUsed(LostBanish3, 30f)),
         new("LostDispel", LostDispel, false, _ => Hostile && !JustUsed(LostDispel, 15f)),
 
+        // 아이템 (자동 포션·자동 에테르 효과가 없을 때)
+        new("ResistancePotionKit", ResistancePotionKit, false, _ => NoBuff(Buffs.Autopotion)),
+        new("ResistanceEtherKit", ResistanceEtherKit, false, _ => NoBuff(Buffs.Autoether)),
+
         // 강화 유지 (버프가 없을 때)
         new("LostProtect2", LostProtect2, false, _ => NoBuff(Buffs.LostProtect2) && NoBuff(Buffs.LostProtect)),
         new("LostProtect", LostProtect, false, _ => NoBuff(Buffs.LostProtect) && NoBuff(Buffs.LostProtect2)),
