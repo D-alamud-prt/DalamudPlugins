@@ -13,6 +13,7 @@ using System.Collections;
 using System.Resources;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
+using Mono.Cecil.Rocks;
 
 if (args.Length != 2 && args.Length != 4)
 {
