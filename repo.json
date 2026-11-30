@@ -349,8 +349,8 @@
     ],
     "InternalName": "WrathCombo",
     "RepoUrl": "https://github.com/PunishXIV/WrathCombo",
-    "DownloadCount": 1293091,
-    "LastUpdate": 1796037734,
+    "DownloadCount": 1293093,
+    "LastUpdate": 1796037860,
     "AssemblyVersion": "101.0.4.28",
     "ApplicableVersion": "any",
     "DalamudApiLevel": "15",
@@ -363,6 +363,6 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/WrathCombo/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/WrathCombo/latest.zip",
     "UpstreamVersion": "1.0.4.28",
-    "PatchRev": 1
+    "PatchRev": 2
   }
 ]
