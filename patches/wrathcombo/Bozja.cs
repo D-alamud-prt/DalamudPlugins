@@ -12,6 +12,7 @@ using ContentHelper = ECommons.GameHelpers;
 using IntendedUse = ECommons.ExcelServices.TerritoryIntendedUseEnum;
 using WrathCombo.Extensions;
 using WrathCombo.CustomComboNS;
+using WrathCombo.Core;
 
 namespace WrathCombo.Combos.PvE;
 
