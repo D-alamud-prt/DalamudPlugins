@@ -118,6 +118,12 @@ internal static partial class Bozja
     private static bool PowerOk(string role, string sub) =>
         !On(P(role, sub)) || JustUsed(LostFontOfPower, 5f) || LocalPlayer.HasStatus(Buffs.LostFontOfPower);
 
+    private static bool Equipped(uint action)
+    {
+        try { return action == Action1 || action == Action2; }
+        catch { return true; }
+    }
+
     private static readonly Dictionary<string, Preset?> PresetCache = new();
 
     /// "Bozja_{역할}_{이름}" 프리셋 (key 가 null 이면 역할 루트 "Bozja_{역할}"). 없으면 null.
@@ -161,6 +167,9 @@ internal static partial class Bozja
                 if (def.Condition(role)) TryUseHolsterItem(def.Action);
                 continue;
             }
+            // 임무 액션 칸(1·2)에 꽂혀 있는 로스트 액션만. 보관함에만 있는 액션은 버튼에 끼워도 써지지 않아서
+            // 연계가 그 액션에서 멈춘 것처럼 보인다.
+            if (!Equipped(def.Action)) continue;
             if (!ActionReady(def.Action)) continue;
             if (!def.Condition(role)) continue;
 
