@@ -11,6 +11,7 @@ using static WrathCombo.CustomComboNS.Functions.Jobs;
 using ContentHelper = ECommons.GameHelpers;
 using IntendedUse = ECommons.ExcelServices.TerritoryIntendedUseEnum;
 using WrathCombo.Extensions;
+using WrathCombo.CustomComboNS;
 
 namespace WrathCombo.Combos.PvE;
 
@@ -156,6 +157,14 @@ internal static partial class Bozja
         return true;
     }
 
+    /// 대상을 나로 바꿔 쓰는 로스트 액션 (회복·강화). 적을 대상으로 잡고 있으면 써지지 않아 연계가 멈추던 문제.
+    private static readonly HashSet<string> SelfTargeted =
+    [
+        "LostCure", "LostCure2", "LostCure3", "LostCure4", "LostFullCure", "LostReraise", "LostAethershield",
+        "LostProtect", "LostProtect2", "LostShell", "LostShell2", "LostBravery", "LostBubble", "LostReflect",
+        "LostStoneskin", "LostStoneskin2", "LostSpellforge", "LostSteelsting",
+    ];
+
     private static bool Equipped(uint action)
     {
         try { return action == Action1 || action == Action2; }
@@ -213,7 +222,10 @@ internal static partial class Bozja
             if (!def.Condition(role)) continue;
 
             if (StuckGuard(def.Action)) continue;
-            actionID = def.Action;
+            // 회복·강화 마법은 지금 대상(적)이 아니라 나에게 쓴다
+            actionID = SelfTargeted.Contains(def.Key)
+                ? def.Action.Retarget(actionID, SimpleTarget.Self)
+                : def.Action;
             return true;
         }
 
