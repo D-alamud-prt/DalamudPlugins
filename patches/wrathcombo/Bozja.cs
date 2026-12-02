@@ -22,10 +22,26 @@ namespace WrathCombo.Combos.PvE;
 // - 델루브룸 레기나이(지역 용도가 대규모 레이드)에서도 동작하게 IsInBozja 를 고쳤다.
 internal static partial class Bozja
 {
-    /// In Bozja (in the field or a field raid such as Delubrum Reginae).
-    public static bool IsInBozja =>
-        ContentCheck.IsInFieldRaids ||
-        (ContentHelper.Content.TerritoryIntendedUse == IntendedUse.Bozja && ContentCheck.IsInFieldOperations);
+    /// 델루브룸 레기나이 (일반·영웅) — 지역 용도가 Bozja 가 아니라 따로 넣음
+    private static readonly HashSet<uint> DelubrumTerritories = [936, 937];
+
+    /// 보즈야 옵션을 쓰는 곳: 남부 보즈야 전선·자트노르 고원(지역 용도 Bozja) 과 델루브룸 레기나이만.
+    /// (예전엔 "필드 레이드" 전부였는데, 다른 인스턴스에서도 켜지는 문제가 있었음)
+    public static bool IsInBozja
+    {
+        get
+        {
+            try
+            {
+                if (ContentHelper.Content.TerritoryIntendedUse == IntendedUse.Bozja) return true;
+                return DelubrumTerritories.Contains(Svc.ClientState.TerritoryType);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
 
     internal static readonly string[] Roles = ["Tank", "Healer", "DPS"];
 
