@@ -3,7 +3,7 @@
     "Author": "Dain-queen",
     "Name": "InstantTeleport",
     "InternalName": "InstantTeleport",
-    "AssemblyVersion": "1.10.1.0",
+    "AssemblyVersion": "1.10.2.0",
     "Description": "현재 지역의 돌발 임무, 비상 임무(초승달 섬·보즈야 등), 지도 표식(에테라이트·NPC·출입구), 주변 NPC·오브젝트, 지도 깃발, 대상, 마우스 위치, 직접 저장한 지점으로 바로 순간이동합니다.\n특수 인스턴스(초승달 섬, 남부 보즈야 전선, 에우레카 등)에서도 동작합니다.\n명령어: /itp (창 열기), /itp help (명령어 목록)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -23,10 +23,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/InstantTeleport/latest.zip",
-    "TestingAssemblyVersion": "1.10.1.0",
+    "TestingAssemblyVersion": "1.10.2.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796173313,
-    "Changelog": "- 1.10.0.0의 저항군용 리레이저 자동 사용 기능을 뺐습니다 (Wrath Combo 보즈야 옵션으로 옮김). 나머지는 1.9.1.0과 같습니다.\r\n  - 인게임에서 바로 업데이트되도록 버전 번호만 올렸습니다."
+    "LastUpdate": 1796175102,
+    "Changelog": "- 자동 전투: 돌발을 진행하지 않을 때 Wrath Combo 자동 회전을 끄지 않습니다.\r\n  - 돌발이 끝나거나 돌발 밖으로 나가도, 지역을 옮기거나 자동 모드를 멈춰도 켜진 채로 둡니다.\r\n  - 돌발 밖에서는 아무 몹이나 먼저 치지 않게 \"전투 중일 때만\"으로 돌려 두고, 돌발에 들어가면 다시 돌발 몹을 칩니다.\r\n  - 칠 몹이 없을 때 자동 회전을 잠깐 멈추던 것도 없앴습니다 (공격할 수 없는 NPC가 대상이면 대상만 풉니다)."
   },
   {
     "Author": "RainStrom",
