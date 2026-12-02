@@ -118,6 +118,44 @@ internal static partial class Bozja
     private static bool PowerOk(string role, string sub) =>
         !On(P(role, sub)) || JustUsed(LostFontOfPower, 5f) || LocalPlayer.HasStatus(Buffs.LostFontOfPower);
 
+    // ── 끼임 방지 ────────────────────────────────────────────
+    // 같은 로스트 액션을 연계에 계속 끼워 넣는데 실제로 써지지 않으면(사거리·MP·조건 등) 딜 사이클이 멈춘 것처럼 보인다.
+    // 4초 넘게 계속 끼워 넣었는데 그동안 한 번도 안 써졌으면 20초 동안 건너뛴다.
+    private const double StuckSeconds = 4, SuppressSeconds = 20;
+    private static uint _stuckAction;
+    private static DateTime _stuckSince;
+    private static DateTime _lastReturned;
+    private static readonly Dictionary<uint, DateTime> SuppressedUntil = new();
+
+    private static bool Suppressed(uint action) =>
+        SuppressedUntil.TryGetValue(action, out var until) && DateTime.UtcNow < until;
+
+    /// 이번에 action 을 연계에 끼워 넣어도 되는가 (true = 끼우지 말 것)
+    private static bool StuckGuard(uint action)
+    {
+        var now = DateTime.UtcNow;
+        // 0.5초 넘게 다른 걸 했으면 새로 셈
+        if (action != _stuckAction || (now - _lastReturned).TotalSeconds > 0.5)
+        {
+            _stuckAction = action;
+            _stuckSince = now;
+        }
+        _lastReturned = now;
+
+        if (JustUsed(action, (float)StuckSeconds))
+        {
+            _stuckSince = now; // 써졌으면 정상
+            return false;
+        }
+
+        if ((now - _stuckSince).TotalSeconds < StuckSeconds) return false;
+
+        SuppressedUntil[action] = now.AddSeconds(SuppressSeconds);
+        _stuckAction = 0;
+        Svc.Log.Information($"[Bozja] {action.ActionName()} 을(를) {StuckSeconds:0}초 동안 연계에 넣었는데 써지지 않아서 {SuppressSeconds:0}초 동안 건너뜀");
+        return true;
+    }
+
     private static bool Equipped(uint action)
     {
         try { return action == Action1 || action == Action2; }
@@ -170,9 +208,11 @@ internal static partial class Bozja
             // 임무 액션 칸(1·2)에 꽂혀 있는 로스트 액션만. 보관함에만 있는 액션은 버튼에 끼워도 써지지 않아서
             // 연계가 그 액션에서 멈춘 것처럼 보인다.
             if (!Equipped(def.Action)) continue;
+            if (Suppressed(def.Action)) continue;
             if (!ActionReady(def.Action)) continue;
             if (!def.Condition(role)) continue;
 
+            if (StuckGuard(def.Action)) continue;
             actionID = def.Action;
             return true;
         }
