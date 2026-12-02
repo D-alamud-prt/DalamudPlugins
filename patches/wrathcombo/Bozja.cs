@@ -200,6 +200,8 @@ internal static partial class Bozja
     {
         if (!IsInBozja) return false;
 
+        LogBuffIdsOnce();
+
         var role = RoleOf(Player.Job);
         if (role == "" || !On(P(role, null))) return false;
 
@@ -254,6 +256,44 @@ internal static partial class Bozja
         return false;
     }
 
+    // ── 버프 확인용 로그 ─────────────────────────────────────
+
+    private static bool _buffIdsLogged;
+
+    /// 보즈야에 처음 들어왔을 때 한 번: 옵션이 확인하는 버프 ID 와 게임 데이터상 이름을 로그에 남긴다 (ID 가 맞는지 확인용)
+    private static void LogBuffIdsOnce()
+    {
+        if (_buffIdsLogged) return;
+        _buffIdsLogged = true;
+        try
+        {
+            var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>();
+            var parts = new List<string>();
+            foreach (var f in typeof(Buffs).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static))
+            {
+                if (!f.IsLiteral) continue;
+                var id = Convert.ToUInt32(f.GetRawConstantValue());
+                var name = sheet.GetRowOrDefault(id)?.Name.ToString() ?? "(없음)";
+                parts.Add($"{f.Name}={id}:{name}");
+            }
+            Svc.Log.Information($"[Bozja] 버프 확인 ID: {string.Join(", ", parts)}");
+        }
+        catch (Exception e)
+        {
+            Svc.Log.Warning($"[Bozja] 버프 ID 로그 실패: {e.Message}");
+        }
+    }
+
+    private static string MyStatuses()
+    {
+        if (LocalPlayer is not { } me) return "";
+        var parts = new List<string>();
+        foreach (var st in me.StatusList)
+            if (st.StatusId != 0)
+                parts.Add($"{st.StatusId}:{st.GameData.Value.Name}({st.RemainingTime:0}s)");
+        return string.Join(", ", parts);
+    }
+
     // ── 로스트 보관함 아이템 직접 사용 ─────────────────────────
 
     private static readonly Dictionary<uint, DateTime> ItemTriedAt = new();
@@ -279,7 +319,7 @@ internal static partial class Bozja
         if (ok)
         {
             ItemUsedAt[actionId] = now;
-            Svc.Log.Information($"[Bozja] 보관함에서 사용: {actionId}");
+            Svc.Log.Information($"[Bozja] 보관함에서 사용: {actionId.ActionName()} — 쓰기 전 내 버프: {MyStatuses()}");
         }
     }
 
