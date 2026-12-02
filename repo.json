@@ -341,7 +341,7 @@
     "Author": "Team Wrath",
     "Name": "Wrath Combo (보즈야 전 역할)",
     "Punchline": "Wrath Combo — 보즈야 로스트 액션을 탱커·힐러·딜러별로 전부 쓸 수 있게 고친 사본",
-    "Description": "Turns one action into many! Similar to how PvP actions work, we take an action and build a whole combo out of it. Sometimes it's as simple as a 1-2-3 combo, other times it's a full job rotation. Either way, you'll find something suited for your rotation needs.\n\nWrath Combo 1.0.4.28 소스에 보즈야 패치를 적용해 빌드했습니다: 보즈야 옵션을 탱커/힐러/딜러 구간으로 나누고 로스트 액션 전부를 옵션으로 넣었으며, 델루브룸 레기나이에서도 동작하게 고쳤습니다. 버전 101.0.4.2809.\n원본이 업데이트되면 자동으로 따라 올라갑니다. 원본 소스: https://github.com/PunishXIV/WrathCombo (BSD-3-Clause)",
+    "Description": "Turns one action into many! Similar to how PvP actions work, we take an action and build a whole combo out of it. Sometimes it's as simple as a 1-2-3 combo, other times it's a full job rotation. Either way, you'll find something suited for your rotation needs.\n\nWrath Combo 1.0.4.28 소스에 보즈야 패치를 적용해 빌드했습니다: 보즈야 옵션을 탱커/힐러/딜러 구간으로 나누고 로스트 액션 전부를 옵션으로 넣었으며, 델루브룸 레기나이에서도 동작하게 고쳤습니다. 버전 101.0.4.2810.\n원본이 업데이트되면 자동으로 따라 올라갑니다. 원본 소스: https://github.com/PunishXIV/WrathCombo (BSD-3-Clause)",
     "Tags": [
       "combat",
       "rotation",
@@ -349,13 +349,13 @@
     ],
     "InternalName": "WrathCombo",
     "RepoUrl": "https://github.com/PunishXIV/WrathCombo",
-    "DownloadCount": 1295347,
-    "LastUpdate": 1796205710,
-    "AssemblyVersion": "101.0.4.2809",
+    "DownloadCount": 1295380,
+    "LastUpdate": 1796207104,
+    "AssemblyVersion": "101.0.4.2810",
     "ApplicableVersion": "any",
     "DalamudApiLevel": "15",
     "Changelog": "Please check the project's GitHub or Discord for a full changelog.",
-    "TestingAssemblyVersion": "101.0.4.2809",
+    "TestingAssemblyVersion": "101.0.4.2810",
     "TestingDalamudApiLevel": "15",
     "IconUrl": "https://puni.sh/api/plugins/icon/60",
     "IsTestingExclusive": false,
@@ -363,6 +363,6 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/WrathCombo/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/WrathCombo/latest.zip",
     "UpstreamVersion": "1.0.4.28",
-    "PatchRev": 9
+    "PatchRev": 10
   }
 ]
