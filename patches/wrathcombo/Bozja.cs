@@ -98,6 +98,7 @@ internal static partial class Bozja
         // 아이템은 연계 버튼에 끼워 넣어도 써지지 않아서, 로스트 보관함에서 직접 쓴다 (UseHolsterItem)
         new("ResistancePotionKit", ResistancePotionKit, false, _ => NoBuff(Buffs.Autopotion), Item: true),
         new("ResistanceEtherKit", ResistanceEtherKit, false, _ => NoBuff(Buffs.Autoether), Item: true),
+        new("ResistanceReraiser", ResistanceReraiser, false, _ => !HasAnyReraise(), Item: true),
 
         // 강화 유지 (버프가 없을 때)
         new("LostProtect2", LostProtect2, false, _ => NoBuff(Buffs.LostProtect2) && NoBuff(Buffs.LostProtect)),
@@ -167,6 +168,27 @@ internal static partial class Bozja
             return true;
         }
 
+        return false;
+    }
+
+    private static string? _reraiserName;
+
+    /// 리레이즈 효과(저항군용 리레이저·로스트 리레이즈 등)가 있는가 — 상태 이름으로 확인
+    private static bool HasAnyReraise()
+    {
+        if (LocalPlayer is not { } me) return true;
+        if (me.HasStatus(Buffs.Reraise)) return true;
+        _reraiserName ??= Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>()
+            .GetRowOrDefault(ResistanceReraiser)?.Name.ToString() ?? "";
+        foreach (var s in me.StatusList)
+        {
+            if (s.StatusId == 0) continue;
+            var name = s.GameData.Value.Name.ToString();
+            if (name.Length == 0) continue;
+            if ((_reraiserName.Length > 0 && name == _reraiserName) || name.Contains("리레이즈") || name.Contains("리레이저")
+                || name.Contains("Reraise", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
         return false;
     }
 
