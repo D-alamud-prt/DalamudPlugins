@@ -5,7 +5,6 @@ using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using ECommons.ExcelServices;
 using ECommons.GameHelpers;
-using ECommons.GameFunctions;
 using WrathCombo.Data;
 using static WrathCombo.CustomComboNS.Functions.CustomComboFunctions;
 using static WrathCombo.CustomComboNS.Functions.Jobs;
@@ -59,7 +58,7 @@ internal static partial class Bozja
     private static bool HpBelow(string role, string key) => PlayerHealthPercentageHp() <= Config.Health(role, key);
     // 대상이 쓰러진 "파티원(플레이어)"일 때만. 쓰러진 적을 잡고 있을 때 부활을 끼워 넣어 연계가 멈추던 것 방지
     private static bool TargetDead => CurrentTarget is Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter pc
-                                      && pc.IsDead && !pc.IsHostile() && !HasStatusEffect(RoleActions.Magic.Buffs.Raise, pc, true);
+                                      && pc.IsDead && !HasStatusEffect(RoleActions.Magic.Buffs.Raise, pc, true);
 
     /// 우선순위 순서. 조건은 ActionReady(장착·재사용 가능) 이후에 본다.
     internal static readonly LostDef[] LostActions =
