@@ -5,6 +5,7 @@ using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using ECommons.ExcelServices;
 using ECommons.GameHelpers;
+using ECommons.GameFunctions;
 using WrathCombo.Data;
 using static WrathCombo.CustomComboNS.Functions.CustomComboFunctions;
 using static WrathCombo.CustomComboNS.Functions.Jobs;
@@ -56,7 +57,9 @@ internal static partial class Bozja
         !LocalPlayer.HasStatus(id, out var st) || st is null || st.RemainingTime <= seconds;
     private static bool TargetNoDebuff(ushort id) => Hostile && !HasStatusEffect(id, CurrentTarget, true);
     private static bool HpBelow(string role, string key) => PlayerHealthPercentageHp() <= Config.Health(role, key);
-    private static bool TargetDead => HasTarget() && GetTargetHPPercent() == 0 && !HasStatusEffect(RoleActions.Magic.Buffs.Raise, CurrentTarget, true);
+    // 대상이 쓰러진 "파티원(플레이어)"일 때만. 쓰러진 적을 잡고 있을 때 부활을 끼워 넣어 연계가 멈추던 것 방지
+    private static bool TargetDead => CurrentTarget is Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter pc
+                                      && pc.IsDead && !pc.IsHostile() && !HasStatusEffect(RoleActions.Magic.Buffs.Raise, pc, true);
 
     /// 우선순위 순서. 조건은 ActionReady(장착·재사용 가능) 이후에 본다.
     internal static readonly LostDef[] LostActions =
@@ -174,7 +177,7 @@ internal static partial class Bozja
         return true;
     }
 
-    /// 대상을 나로 바꿔 쓰는 로스트 액션 (회복·강화). 적을 대상으로 잡고 있으면 써지지 않아 연계가 멈추던 문제.
+    /// 나에게 쓰는 로스트 액션 (회복·강화). 연계 버튼에 끼우지 않고 TryUseOnSelf 로 직접 쓴다.
     private static readonly HashSet<string> SelfTargeted =
     [
         "LostCure", "LostCure2", "LostCure3", "LostCure4", "LostFullCure", "LostReraise", "LostAethershield",
@@ -240,15 +243,55 @@ internal static partial class Bozja
             if (!ActionReady(def.Action)) continue;
             if (!def.Condition(role)) continue;
 
+            // 회복·강화 마법(케알·리플렉트 등)은 연계 버튼을 바꾸지 않고 나에게 바로 쓴다.
+            // 예전엔 Retarget(나) 로 버튼에 끼웠는데, 자동 회전이 그 대상(나)을 그대로 잡아서
+            //  - 내 하드 타겟이 나로 바뀌고 (적을 놓침)
+            //  - 다음 연계 계산이 "대상 = 나" 로 돌아 공격 스킬이 안 나가 딜 사이클이 멈췄다.
+            // 지금은 적 대상·바라보는 방향을 그대로 두고 연계는 계속 진행한다.
+            if (SelfTargeted.Contains(def.Key))
+            {
+                TryUseOnSelf(def);
+                continue;
+            }
+
             if (StuckGuard(def.Action)) continue;
-            // 회복·강화 마법은 지금 대상(적)이 아니라 나에게 쓴다
-            actionID = SelfTargeted.Contains(def.Key)
-                ? def.Action.Retarget(actionID, SimpleTarget.Self)
-                : def.Action;
+            actionID = def.Action;
             return true;
         }
 
         return false;
+    }
+
+    // ── 나에게 쓰는 로스트 액션 직접 사용 ─────────────────────
+
+    private static readonly Dictionary<uint, DateTime> SelfTriedAt = new();
+
+    /// 대상(적)·연계 버튼은 그대로 두고, 나를 대상으로 바로 사용
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static unsafe void TryUseOnSelf(LostDef def)
+    {
+        if (LocalPlayer is not { } me || me.IsCasting) return;
+        var now = DateTime.UtcNow;
+        // 한 번 시도하면 1.5초는 다시 안 함 (시전·큐에 들어가는 동안 반복해서 누르지 않게)
+        if (SelfTriedAt.TryGetValue(def.Action, out var tried) && now - tried < TimeSpan.FromSeconds(1.5)) return;
+        // GCD 사이용은 끼울 틈이 있을 때, GCD 스킬은 GCD가 거의 끝났을 때만 (큐에 넣음)
+        if (def.Weave ? !CanWeave() : RemainingGCD > 0.5f) return;
+
+        var am = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.Instance();
+        if (am == null) return;
+        var type = FFXIVClientStructs.FFXIV.Client.Game.ActionType.Action;
+        if (IsMoving() && FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetAdjustedCastTime(type, def.Action) > 0) return;
+
+        SelfTriedAt[def.Action] = now;
+        try
+        {
+            if (am->UseAction(type, def.Action, me.GameObjectId))
+                Svc.Log.Debug($"[Bozja] 나에게 사용: {def.Action.ActionName()}");
+        }
+        catch (Exception e)
+        {
+            Svc.Log.Warning($"[Bozja] 나에게 사용 실패 ({def.Action}): {e.Message}");
+        }
     }
 
     private static string? _reraiserName;
