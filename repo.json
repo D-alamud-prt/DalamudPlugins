@@ -90,7 +90,7 @@
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
-    "AssemblyVersion": "1.1.2.0",
+    "AssemblyVersion": "1.2.0.0",
     "Description": "오이지스 에너지 팩을 하나씩 사용하고, 지도에 뜬 X 표식 위치로 좌표·높이를 맞춰 이동한 뒤 지정 지점에 교감합니다.\n유물 발굴이 끝나면 다음 에너지 팩을 사용하고, 다 쓸 때까지 반복합니다.\n이동은 InstantTeleport와 같은 방식입니다 (필드: 순간이동 / 특수 인스턴스: vnavmesh로 걸어서).\n명령어: /epauto (창), /epauto start, /epauto stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -110,10 +110,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
-    "TestingAssemblyVersion": "1.1.2.0",
+    "TestingAssemblyVersion": "1.2.0.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796414975,
-    "Changelog": "- 무인 탐색기가 행성 유물을 찾는 동안 기다리지 않고 다음 에너지 팩을 또 쓰려다 \"에너지 팩을 사용하지 못했습니다\"로 멈추던 문제 수정.\r\n  - 에너지 팩 개수가 줄었으면(이미 쓰였으면) 절대 다시 쓰지 않고, X 표식이 뜰 때까지 최대 40초 기다립니다.\r\n  - 다시 쓰려고 할 때 지도 창을 닫아버려서 X 표식을 놓치던 것도 고쳤습니다 (지도는 처음 쓸 때만 닫음).\r\n  - 지도 창이 금방 닫혀도, 에너지 팩이 쓰였고 새 X 표식이 생겼으면 그 표식으로 이동합니다."
+    "LastUpdate": 1796423646,
+    "Changelog": "- 행성 유물 좌표에 그대로 서서 지형에 끼이거나(점프한 상태로 멈춤) 교감을 못 하던 문제 개선.\r\n  - 이제 지점 바로 위가 아니라 지점에서 1.8y 떨어진 옆 바닥에 섭니다.\r\n  - 바닥은 지점 높이 바로 위에서 아래로 찾아서, 바위·나무 위에 올라서지 않게 합니다.\r\n  - 지점 높이와 4y 넘게 차이 나는 곳, 머리 위가 막힌 곳(바위 속)은 건너뜁니다.\r\n  - 교감이 안 되거나 끼이면(점프 상태) 지점 둘레의 다른 자리(앞·옆·반대쪽)로 옮겨 다시 교감합니다. 최대 6번.\r\n- 설정 추가: \"지점에서 떨어져 설 거리\"(기본 1.8y), \"설 자리 높이 여유\"(기본 0.1)."
   },
   {
     "Author": "D-alamud-prt",
