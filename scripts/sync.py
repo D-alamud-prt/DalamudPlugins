@@ -30,6 +30,7 @@ PLUGINS = [
     ("ItemBatchUse", None),
     ("AutoDismount", None),
     ("InstantTeleport", None),
+    ("EnergyPackAuto", None),
 ]
 
 

@@ -1,6 +1,34 @@
 [
   {
     "Author": "Dain-queen",
+    "Name": "EnergyPackFlag",
+    "InternalName": "EnergyPackFlag",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "아욱세시아 에너지 팩을 사용해 지도에 X 표식이 생기면, 같은 위치에 깃발 표식을 자동으로 찍습니다.\n채팅에 <flag> 를 쓰면 바로 그 위치가 공유됩니다.\n명령어: /epflag",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "map",
+      "flag",
+      "지도",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "에너지 팩 X 표식 위치에 깃발(<flag>) 자동 찍기",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackFlag/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackFlag/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackFlag/latest.zip",
+    "TestingAssemblyVersion": "1.0.0.0",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1793301892,
+    "Changelog": "- 첫 버전.\r\n- 에너지 팩을 사용해 지도 창(제목에 \"에너지 팩\")이 열리고 X 표식이 생기면, 같은 위치에 깃발을 자동으로 찍습니다.\r\n- 명령어 `/epflag` 추가 (켜기/끄기, now, keyword, chat, debug, debugmode)."
+  },
+  {
+    "Author": "Dain-queen",
     "Name": "InstantTeleport",
     "InternalName": "InstantTeleport",
     "AssemblyVersion": "1.11.1.0",
@@ -27,6 +55,35 @@
     "IsTestingExclusive": false,
     "LastUpdate": 1796383699,
     "Changelog": "- 자동 모드를 정지해도 Wrath Combo를 계속 붙잡고 있어서 Wrath를 직접 켜고 끌 수 없던 문제 수정.\r\n  - 정지하거나 \"돌발 범위에 들어가면 몹 잡고 Wrath Combo로 공격\"을 끄면 Wrath 조작 권한을 돌려줍니다.\r\n  - 돌려주면 Wrath가 이 플러그인이 바꾼 설정(자동 회전·돌발 설정)을 원래 내 설정대로 되돌리고, 그 뒤로는 직접 조작할 수 있습니다.\r\n  - 자동 모드가 켜져 있는 동안은 1.10.2.0처럼 돌발 밖에서도 자동 회전을 켠 채로 둡니다."
+  },
+  {
+    "Author": "Dain-queen",
+    "Name": "EnergyPackAuto",
+    "InternalName": "EnergyPackAuto",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "오이지스 에너지 팩을 하나씩 사용하고, 지도에 뜬 X 표식 위치로 좌표·높이를 맞춰 이동한 뒤 지정 지점에 교감합니다.\n유물 발굴이 끝나면 다음 에너지 팩을 사용하고, 다 쓸 때까지 반복합니다.\n이동은 InstantTeleport와 같은 방식입니다 (필드: 순간이동 / 특수 인스턴스: vnavmesh로 걸어서).\n명령어: /epauto (창), /epauto start, /epauto stop",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "energy pack",
+      "에너지 팩",
+      "발굴",
+      "teleport",
+      "automation"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "에너지 팩 사용 → X 표식으로 이동 → 지점에 교감 → 발굴 끝나면 다음 에너지 팩 (자동 반복)",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
+    "TestingAssemblyVersion": "1.0.0.0",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1796413608,
+    "Changelog": "- 첫 버전.\r\n- 시작하면 아래를 에너지 팩이 떨어질 때까지(또는 정한 개수만큼) 반복합니다.\r\n  1. 소지품(중요 아이템 포함)에서 오이지스 에너지 팩 1개 사용\r\n  2. 지도에 뜬 X 표식 위치로 이동 — 지면 높이를 찾아 맞춤 (InstantTeleport와 같은 방식, 특수 인스턴스에서는 vnavmesh로 걸어서)\r\n  3. 표식 근처의 지정 지점으로 좌표·높이를 그대로 맞춰 이동한 뒤 교감\r\n  4. 유물 발굴이 끝나면 다음 에너지 팩 사용\r\n- 교감해도 발굴이 시작되지 않으면 3번까지 다시 교감, 에너지 팩을 써도 X 표식이 안 뜨면 3번까지 다시 사용.\r\n- \"예/아니요\" 창 자동으로 \"예\" (끌 수 있음).\r\n- 명령어 `/epauto` (창), `/epauto start`, `/epauto stop`, `/epauto objects`."
   },
   {
     "Author": "RainStrom",
@@ -84,34 +141,6 @@
     "IsTestingExclusive": false,
     "LastUpdate": 1795413678,
     "Changelog": "- **임무 없는 양식에서 직업이 여전히 자유로 바뀌던 문제 수정(시도).** 1.0.1.2의 보정이 창을 여는 첫 순간에만 유지됐는데, 게임이 창을 준비하면서 같은 판정을 한 번 더 해서 초기화됐습니다. 창이 다 뜰 때까지(약 0.25초) 보정을 유지합니다.\r\n- 진단 정보에 시점별 역할 값을 추가했습니다."
-  },
-  {
-    "Author": "D-alamud-prt",
-    "Name": "EnergyPackFlag",
-    "InternalName": "EnergyPackFlag",
-    "AssemblyVersion": "1.0.0.0",
-    "Description": "아욱세시아 에너지 팩을 사용해 지도에 X 표식이 생기면, 같은 위치에 깃발 표식을 자동으로 찍습니다.\n채팅에 <flag> 를 쓰면 바로 그 위치가 공유됩니다.\n명령어: /epflag",
-    "ApplicableVersion": "any",
-    "Tags": [
-      "map",
-      "flag",
-      "지도",
-      "utility"
-    ],
-    "DalamudApiLevel": 15,
-    "LoadRequiredState": 0,
-    "LoadSync": false,
-    "CanUnloadAsync": false,
-    "LoadPriority": 0,
-    "Punchline": "에너지 팩 X 표식 위치에 깃발(<flag>) 자동 찍기",
-    "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackFlag/latest.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackFlag/latest.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackFlag/latest.zip",
-    "TestingAssemblyVersion": "1.0.0.0",
-    "IsTestingExclusive": false,
-    "LastUpdate": 1793301892,
-    "Changelog": "- 첫 버전.\r\n- 에너지 팩을 사용해 지도 창(제목에 \"에너지 팩\")이 열리고 X 표식이 생기면, 같은 위치에 깃발을 자동으로 찍습니다.\r\n- 명령어 `/epflag` 추가 (켜기/끄기, now, keyword, chat, debug, debugmode)."
   },
   {
     "Author": "D-alamud-prt",
