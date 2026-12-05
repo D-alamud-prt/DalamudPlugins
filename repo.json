@@ -90,7 +90,7 @@
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
-    "AssemblyVersion": "1.2.0.0",
+    "AssemblyVersion": "1.2.1.0",
     "Description": "오이지스 에너지 팩을 하나씩 사용하고, 지도에 뜬 X 표식 위치로 좌표·높이를 맞춰 이동한 뒤 지정 지점에 교감합니다.\n유물 발굴이 끝나면 다음 에너지 팩을 사용하고, 다 쓸 때까지 반복합니다.\n이동은 InstantTeleport와 같은 방식입니다 (필드: 순간이동 / 특수 인스턴스: vnavmesh로 걸어서).\n명령어: /epauto (창), /epauto start, /epauto stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -110,10 +110,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
-    "TestingAssemblyVersion": "1.2.0.0",
+    "TestingAssemblyVersion": "1.2.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796423646,
-    "Changelog": "- 행성 유물 좌표에 그대로 서서 지형에 끼이거나(점프한 상태로 멈춤) 교감을 못 하던 문제 개선.\r\n  - 이제 지점 바로 위가 아니라 지점에서 1.8y 떨어진 옆 바닥에 섭니다.\r\n  - 바닥은 지점 높이 바로 위에서 아래로 찾아서, 바위·나무 위에 올라서지 않게 합니다.\r\n  - 지점 높이와 4y 넘게 차이 나는 곳, 머리 위가 막힌 곳(바위 속)은 건너뜁니다.\r\n  - 교감이 안 되거나 끼이면(점프 상태) 지점 둘레의 다른 자리(앞·옆·반대쪽)로 옮겨 다시 교감합니다. 최대 6번.\r\n- 설정 추가: \"지점에서 떨어져 설 거리\"(기본 1.8y), \"설 자리 높이 여유\"(기본 0.1)."
+    "LastUpdate": 1796424111,
+    "Changelog": "- 순간이동 직후 점프 상태로 끼여서 \"점프 중에는 할 수 없습니다\"가 뜨며 교감을 못 하던 문제 수정.\r\n  - 에너지 팩 위치로 순간이동한 뒤 아직 떨어지는 중(점프 상태)인데 바로 행성 유물 쪽으로 다시 순간이동해서 공중에 굳던 것이 원인이었습니다.\r\n  - 이제 순간이동할 때마다 착지할 때까지 기다린 다음 다음 동작(이동·교감)을 합니다.\r\n  - 0.7초가 지나도 점프 상태가 안 풀리면 바닥을 다시 찾아 내려놓고, 그래도 안 되면 옆으로 조금씩 옮겨가며 최대 6번 다시 내려놓습니다."
   },
   {
     "Author": "D-alamud-prt",
