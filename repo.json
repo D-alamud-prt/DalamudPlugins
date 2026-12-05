@@ -90,7 +90,7 @@
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
-    "AssemblyVersion": "1.2.2.0",
+    "AssemblyVersion": "1.2.3.0",
     "Description": "오이지스 에너지 팩을 하나씩 사용하고, 지도에 뜬 X 표식 위치로 좌표·높이를 맞춰 이동한 뒤 지정 지점에 교감합니다.\n유물 발굴이 끝나면 다음 에너지 팩을 사용하고, 다 쓸 때까지 반복합니다.\n이동은 InstantTeleport와 같은 방식입니다 (필드: 순간이동 / 특수 인스턴스: vnavmesh로 걸어서).\n명령어: /epauto (창), /epauto start, /epauto stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -110,10 +110,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
-    "TestingAssemblyVersion": "1.2.2.0",
+    "TestingAssemblyVersion": "1.2.3.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796425457,
-    "Changelog": "- 에너지 팩 위치가 동굴 안인데 동굴 위 지면(지붕)에 내려서 끼이던 문제 개선.\r\n  - 지도의 X 표식에는 높이 정보가 없어서, 지금까지는 위에서부터 처음 닿는 바닥(동굴 지붕)에 내렸습니다.\r\n  - 행성 유물이 이미 보이는 거리면, X 표식을 거치지 않고 유물 높이에 맞춰 바로 유물 옆으로 갑니다.\r\n  - 내린 곳에서 2초 안에 행성 유물이 안 보이면, 그 위치의 바닥을 위에서부터 차례로 찾아 아래층(동굴 안) 바닥으로 내려가 다시 찾습니다. 최대 3층."
+    "LastUpdate": 1796426358,
+    "Changelog": "- 행성 유물이 낮은 동굴 안에 있으면 유물 옆이 아니라 동굴 위 지면으로 올라가서 \"교감해도 반응이 없습니다\"로 멈추던 문제 수정.\r\n  - 유물 옆 바닥을 찾을 때 유물 높이보다 2.5y 위에서 쏴서, 천장이 낮은 동굴에서는 천장 위 지면에 걸렸습니다. 이제 0.6y 위에서부터 찾습니다.\r\n  - 유물보다 1y 넘게 높은 바닥(위층 지면·동굴 지붕)은 설 자리로 쓰지 않습니다.\r\n  - 설 자리를 못 찾으면 높이를 새로 찾지 않고 유물 높이 그대로 이동합니다 (예전엔 맨 위 지면으로 감).\r\n  - 머리 위 공간 검사를 2y → 1y로 줄여 낮은 동굴도 설 자리로 인정합니다.\r\n  - 점프 상태로 끼였을 때 내려놓는 바닥도 지금 높이 바로 위에서부터 찾아 동굴 안 같은 층에 내려놓습니다."
   },
   {
     "Author": "D-alamud-prt",
