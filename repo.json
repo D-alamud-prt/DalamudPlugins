@@ -90,7 +90,7 @@
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.1.1.0",
     "Description": "오이지스 에너지 팩을 하나씩 사용하고, 지도에 뜬 X 표식 위치로 좌표·높이를 맞춰 이동한 뒤 지정 지점에 교감합니다.\n유물 발굴이 끝나면 다음 에너지 팩을 사용하고, 다 쓸 때까지 반복합니다.\n이동은 InstantTeleport와 같은 방식입니다 (필드: 순간이동 / 특수 인스턴스: vnavmesh로 걸어서).\n명령어: /epauto (창), /epauto start, /epauto stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -110,10 +110,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
-    "TestingAssemblyVersion": "1.1.0.0",
+    "TestingAssemblyVersion": "1.1.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796414426,
-    "Changelog": "- \"오이지스 에너지 팩을 사용하시겠습니까?\" 확인 창에서 \"예\"를 안 눌러서 에너지 팩을 못 쓰던 문제 수정.\r\n  - 에너지 팩 확인 창은 설정과 상관없이 항상 \"예\"를 누르고, 창이 떠 있는 동안은 아이템을 다시 쓰지 않습니다.\r\n- 화면에 이름이 안 뜨는 교감 지점(행성 유물)을 못 찾던 문제 수정.\r\n  - 이름이 비어 있는 오브젝트는 게임 데이터(EObjName)의 이름으로 찾습니다. 그래도 이름이 맞는 게 없으면 X 표식에서 가장 가까운 오브젝트에 교감합니다.\r\n  - 교감할 지점 이름 기본값을 \"행성 유물\"로 바꿨습니다.\r\n- 발굴 완료 메시지 추가 (기본: \"분석을 완료했습니다\").\r\n  - 채팅에 이 글자가 뜨면 바로 다음 에너지 팩으로 넘어갑니다.\r\n- `/epauto objects` 목록에 이름이 안 뜨는 오브젝트의 게임 데이터 이름과 번호(id)를 함께 보여줍니다."
+    "LastUpdate": 1796414530,
+    "Changelog": "- X 표식에 도착해도 행성 유물을 못 찾고 \"40y 안에 오브젝트가 없습니다\"로 멈추던 문제 수정.\r\n  - 행성 유물은 채집 지점 종류의 오브젝트라 찾는 대상에서 빠져 있었습니다. 이제 플레이어·몹을 뺀 모든 오브젝트에서 이름으로 찾습니다.\r\n  - `/epauto objects`도 플레이어·몹을 뺀 모든 오브젝트를 보여줍니다."
   },
   {
     "Author": "D-alamud-prt",
