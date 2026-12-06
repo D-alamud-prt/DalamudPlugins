@@ -90,7 +90,7 @@
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
-    "AssemblyVersion": "1.6.0.0",
+    "AssemblyVersion": "1.6.1.0",
     "Description": "오이지스 에너지 팩을 하나씩 사용하고, 지도에 뜬 X 표식 위치로 좌표·높이를 맞춰 이동한 뒤 지정 지점에 교감합니다.\n유물 발굴이 끝나면 다음 에너지 팩을 사용하고, 다 쓸 때까지 반복합니다.\n이동은 InstantTeleport와 같은 방식입니다 (필드: 순간이동 / 특수 인스턴스: vnavmesh로 걸어서).\n명령어: /epauto (창), /epauto start, /epauto stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -110,10 +110,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/EnergyPackAuto/latest.zip",
-    "TestingAssemblyVersion": "1.6.0.0",
+    "TestingAssemblyVersion": "1.6.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796499428,
-    "Changelog": "- 행성 유물 교감 방식 변경.\r\n  1. 행성 유물 좌표·높이 그대로 순간이동\r\n  2. 도착하면 행성 유물을 선택하고, 선택된 유물 좌표와 똑같은 곳으로 다시 옮겨 겹친 상태에서 교감\r\n  3. 안 되면 한 번 더 선택·겹치기 후 교감, 그다음부터는 0.5초마다 근처 좌표로 옮겨가며 교감 (총 30번 넘게 안 되면 멈춤)\r\n- \"지점에서 떨어져 설 거리\" 설정은 \"근처 좌표 거리\"로 이름을 바꿨습니다 (근처 좌표로 옮겨갈 때 처음 거리)."
+    "LastUpdate": 1796499565,
+    "Changelog": "- 일반 필드에서는 행성 유물과 겹치는 위치로 바로 순간이동하고, 착지하면 유물을 선택해 바로 교감합니다 (두 번 옮기지 않음).\r\n  - 선택된 유물 좌표가 내 위치와 0.3y 넘게 다를 때만 그 좌표로 다시 겹쳐서 교감합니다.\r\n  - 특수 인스턴스(걸어서 이동하는 곳)는 그대로 걸어서 갑니다."
   },
   {
     "Author": "D-alamud-prt",
