@@ -27,6 +27,7 @@ https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/repo.json
 | ItemBatchUse | 소지품 우클릭 → 일괄 사용 (상자 여러 개 한 번에 열기) |
 | AutoDismount | 탈것을 탄 채 스킬을 쓰면 자동으로 내리고 그 스킬 사용 |
 | InstantTeleport | 돌발·비상 임무·NPC·에테라이트로 이동, 자동 모드(자동 이동·돌발 자동 공격) |
+| AutoCollectableTurnIn | 소장품 거래·이슈가르드 부흥 자동 납품 (화폐 한도 안 넘게) |
 | vnavmesh CN | AtmoOmen의 vnavmesh CN 사본 (아래 참고) |
 | Questionable (vnavmesh CN 호환) | puni.sh Questionable에서 vnavmesh CN도 인식하게 한 곳만 고친 사본 (아래 참고) |
 | Wrath Combo (보즈야 전 역할) | puni.sh Wrath Combo에서 보즈야 기술 옵션을 힐러·딜러도 쓰게 한 곳만 고친 사본 (아래 참고) |
