@@ -32,7 +32,7 @@
     "Author": "Dain-queen",
     "Name": "AutoCollectableTurnIn",
     "InternalName": "AutoCollectableTurnIn",
-    "AssemblyVersion": "1.0.2.0",
+    "AssemblyVersion": "1.0.3.0",
     "Description": "소장품 거래 창(징표)이나 이슈가르드 부흥 납품 창(창천 거리 진흥권)을 열고 시작을 누르면,\n소지품에 있는 납품 가능한 소장품을 직업 탭·아이템을 골라 차례로 납품합니다.\n납품하면 화폐가 최대치(징표 4,000 / 진흥권 10,000)를 넘는 아이템은 건너뜁니다.\n명령어: /autoturnin (설정 창), /autoturnin start, /autoturnin stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -54,10 +54,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/AutoCollectableTurnIn/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/AutoCollectableTurnIn/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/AutoCollectableTurnIn/latest.zip",
-    "TestingAssemblyVersion": "1.0.2.0",
+    "TestingAssemblyVersion": "1.0.3.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796618036,
-    "Changelog": "- 납품 속도 향상 (특히 이슈가르드 부흥).\r\n  - 납품 창이 열리면 대기 없이 바로 소장품 선택 → 건네주기.\r\n  - 납품 창 안 단계 간격 0.4초 → 0.12초, 납품 완료 확인 0.1초 → 0.03초마다.\r\n  - 확인 창 처리 간격 0.3초 → 0.15초.\r\n  - \"탭·아이템 선택 후 대기\" 최소값 200ms → 100ms."
+    "LastUpdate": 1796625820,
+    "Changelog": "- 채팅창 메시지(건너뜀, 완료, 멈춤 등)는 \"진단 메시지 출력\"을 켰을 때만 표시. 기본으로는 안 나옴.\r\n  - \"납품 창을 먼저 열어 주세요\" 같은 오류 메시지는 그대로 표시.\r\n  - 진행 상황은 납품 창 옆 패널에서 확인.\r\n- \"채팅창에 진행 상황 출력\" 설정은 \"진단 메시지 출력\"으로 합침."
   },
   {
     "Author": "RainStrom",
