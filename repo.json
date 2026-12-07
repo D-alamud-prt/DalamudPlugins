@@ -32,7 +32,7 @@
     "Author": "Dain-queen",
     "Name": "AutoCollectableTurnIn",
     "InternalName": "AutoCollectableTurnIn",
-    "AssemblyVersion": "1.0.0.0",
+    "AssemblyVersion": "1.0.2.0",
     "Description": "소장품 거래 창(징표)이나 이슈가르드 부흥 납품 창(창천 거리 진흥권)을 열고 시작을 누르면,\n소지품에 있는 납품 가능한 소장품을 직업 탭·아이템을 골라 차례로 납품합니다.\n납품하면 화폐가 최대치(징표 4,000 / 진흥권 10,000)를 넘는 아이템은 건너뜁니다.\n명령어: /autoturnin (설정 창), /autoturnin start, /autoturnin stop",
     "ApplicableVersion": "any",
     "Tags": [
@@ -54,10 +54,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/AutoCollectableTurnIn/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/AutoCollectableTurnIn/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/AutoCollectableTurnIn/latest.zip",
-    "TestingAssemblyVersion": "1.0.0.0",
+    "TestingAssemblyVersion": "1.0.2.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1796611049,
-    "Changelog": "- 첫 버전.\r\n- 소장품 거래(징표)·이슈가르드 부흥 납품(창천 거리 진흥권) 자동 납품.\r\n  - 소지품에서 납품 가능한 소장품을 찾아 직업 탭 → 아이템 순서로 골라 납품합니다.\r\n  - 1개 납품했을 때 화폐가 최대치(징표 4,000 / 진흥권 10,000)를 넘으면 그 아이템은 건너뜁니다.\r\n  - \"예/아니요\" 창에 한도·초과·상한 글자가 있으면 \"아니요\"를 누르고 건너뜁니다. 그 밖의 확인 창은 \"예\".\r\n- 납품 창 옆에 시작/정지 패널, 설정 창(`/autoturnin`), 창이 열리면 자동 시작(기본 꺼짐).\r\n- 마우스 커서를 움직이지 않으므로 게임 창이 맨 앞에 있지 않아도 동작합니다."
+    "LastUpdate": 1796618036,
+    "Changelog": "- 납품 속도 향상 (특히 이슈가르드 부흥).\r\n  - 납품 창이 열리면 대기 없이 바로 소장품 선택 → 건네주기.\r\n  - 납품 창 안 단계 간격 0.4초 → 0.12초, 납품 완료 확인 0.1초 → 0.03초마다.\r\n  - 확인 창 처리 간격 0.3초 → 0.15초.\r\n  - \"탭·아이템 선택 후 대기\" 최소값 200ms → 100ms."
   },
   {
     "Author": "RainStrom",
