@@ -17,7 +17,7 @@ import time
 import urllib.request
 import zipfile
 
-UPSTREAM = "https://raw.githubusercontent.com/AtmoOmen/DalamudPlugins/main/pluginmaster.json"
+UPSTREAM = "https://plugins.atmoomen.top/pluginmaster.json"
 OWNER = "D-alamud-prt"
 PUBLIC_REPO = "DalamudPlugins"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{PUBLIC_REPO}/main"
