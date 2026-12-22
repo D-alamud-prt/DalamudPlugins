@@ -32,6 +32,7 @@ PLUGINS = [
     ("InstantTeleport", None),
     ("EnergyPackAuto", None),
     ("AutoCollectableTurnIn", None),
+    ("MoveSpeed", None),
 ]
 
 

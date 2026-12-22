@@ -349,6 +349,34 @@
     "Changelog": "- 탈것을 탄 채 대상에게 스킬을 쓰면 게임이 꺼지던 문제 수정. 사거리 확인을 게임 함수 대신 거리 계산으로 바꿨습니다. (시야 확인은 빠졌습니다.)"
   },
   {
+    "Author": "D-alamud-prt",
+    "Name": "MoveSpeed",
+    "InternalName": "MoveSpeed",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "내 캐릭터의 이동속도 배율을 조절합니다. 1.0이 원래 속도이고 1.1이면 1.1배입니다.\n기본, 주변에 플레이어가 있을 때, 전투 중 배율을 각각 따로 정할 수 있고 상황에 맞게 자동으로 바뀝니다.\n명령어: /mspeed (창 열기), /mspeed on|off (켜기/끄기)",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "speed",
+      "이동속도",
+      "movement",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "기본 / 주변에 플레이어가 있을 때 / 전투 중 이동속도 배율을 따로 조절",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
+    "TestingAssemblyVersion": "1.0.0.0",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797940996,
+    "Changelog": "- 첫 버전\n- 이동속도 배율 조절 (1.0 = 원래 속도, 0.1 ~ 5.0)\n- 기본 / 주변에 플레이어가 있을 때 / 전투 중 배율을 각각 설정, 상황에 맞게 자동 전환\n- 주변으로 볼 거리, 파티원 제외 옵션\n- `/mspeed` 명령어"
+  },
+  {
     "Name": "vnavmesh CN",
     "InternalName": "vnavmesh",
     "AssemblyVersion": "100.9.5.0",
