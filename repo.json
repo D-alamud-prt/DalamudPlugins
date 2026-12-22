@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.1.1.0",
     "Description": "여러 편의 기능을 한 창에서 골라 켜고 끕니다. 켠 기능은 카드를 눌러 자세히 설정할 수 있습니다.\n- 아이템 일괄 사용, 파티 모집 양식 저장, 이동 속도 조정, 텔레포 캐스팅 제한 해제, 소장품 자동 납품, 채팅 단어 필터\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -24,10 +24,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
-    "TestingAssemblyVersion": "1.1.0.0",
+    "TestingAssemblyVersion": "1.1.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797947776,
-    "Changelog": "- 즐겨찾기 추가. 카드의 별을 눌러 넣고, 묶음을 여러 개 만들어 나눌 수 있음\r\n- 묶음 이름 바꾸기, 순서 바꾸기, 복사·불러오기\r\n- 스위치로 개별 플러그인을 끌 때 채팅창에 뜨던 \"비활성화 중/됨\" 메시지를 숨김"
+    "LastUpdate": 1797947922,
+    "Changelog": "- 개발자 코드가 필요한 모듈에 `개발자` 표시를 붙이고, 구분 버튼에도 `개발자` 추가"
   },
   {
     "Author": "D-alamud-prt",
