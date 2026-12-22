@@ -29,6 +29,7 @@ https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/repo.json
 | InstantTeleport | 돌발·비상 임무·NPC·에테라이트로 이동, 자동 모드(자동 이동·돌발 자동 공격) |
 | AutoCollectableTurnIn | 소장품 거래·이슈가르드 부흥 자동 납품 (화폐 한도 안 넘게) |
 | 이동 속도 조정 (MoveSpeed) | 이동속도 배율을 기본·주변 플레이어·전투 중으로 나눠 조절 |
+| 텔레포 캐스팅 제한 해제 (TeleportNoCast) | 텔레포·데존을 캐스팅 없이 바로 사용 (주변에 플레이어가 있으면 캐스팅하는 옵션) |
 | vnavmesh CN | AtmoOmen의 vnavmesh CN 사본 (아래 참고) |
 | Questionable (vnavmesh CN 호환) | puni.sh Questionable에서 vnavmesh CN도 인식하게 한 곳만 고친 사본 (아래 참고) |
 | Wrath Combo (보즈야 전 역할) | puni.sh Wrath Combo에서 보즈야 기술 옵션을 힐러·딜러도 쓰게 한 곳만 고친 사본 (아래 참고) |

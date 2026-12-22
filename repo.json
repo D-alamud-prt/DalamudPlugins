@@ -60,6 +60,37 @@
     "Changelog": "- \"주변으로 볼 거리\" 설정을 없애고 50m로 고정"
   },
   {
+    "Author": "D-alamud-prt",
+    "Name": "텔레포 캐스팅 제한 해제",
+    "InternalName": "TeleportNoCast",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "텔레포와 데존의 캐스팅 시간을 없애고 바로 이동합니다.\n주변 50m 안에 다른 플레이어가 있을 때는 원래대로 캐스팅하게 하는 옵션이 있습니다.\n명령어: /nocast (창 열기), /nocast on|off (켜기/끄기)",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "teleport",
+      "return",
+      "텔레포",
+      "데존",
+      "캐스팅",
+      "텔레포 캐스팅 제한 해제",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "텔레포·데존을 캐스팅 없이 바로 사용",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/latest.zip",
+    "TestingAssemblyVersion": "1.0.0.0",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797978289,
+    "Changelog": "- 첫 버전. 텔레포와 데존을 캐스팅 없이 바로 사용\n- 주변 50m 안에 다른 플레이어가 있으면 원래대로 캐스팅하는 옵션"
+  },
+  {
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
