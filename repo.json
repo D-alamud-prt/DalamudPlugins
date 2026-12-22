@@ -29,6 +29,36 @@
     "Changelog": "- RSR을 다시 켤 때 수동(Manual)으로만 켜지던 문제 수정 — **내가 마지막으로 쓰던 RSR 설정 그대로** 켭니다.\r\n  - RSR이 서버 정보 표시줄에 띄우는 상태(예: `Auto (큰 대상)`, `Manual`)를 보고 마지막으로 켜 둔 모드를 기억합니다. 자동 모드의 타겟팅 유형도 RSR 설정 그대로 유지됩니다.\r\n  - 이동이 끝난 뒤, 돌발에서 RSR이 꺼져 있을 때 모두 그 모드로 켭니다.\r\n  - 돌발 자동 공격에서 RSR이 이미 켜져 있으면 모드를 바꾸지 않고 그대로 둡니다 (예전엔 수동으로 바꿈).\r\n  - \"다시 켤 때 RSR 모드\" 기본값이 \"마지막으로 쓰던 설정\"으로 바뀌었습니다 (자동/수동 고정도 고를 수 있음).\r\n  - 마지막 모드를 읽으려면 RSR의 \"서버 정보 표시줄에 RSR 상태 표시\"가 켜져 있어야 합니다 (꺼져 있으면 자동으로 켬)."
   },
   {
+    "Author": "D-alamud-prt",
+    "Name": "이동 속도 조정",
+    "InternalName": "MoveSpeed",
+    "AssemblyVersion": "1.0.1.0",
+    "Description": "내 캐릭터의 이동속도 배율을 조절합니다. 1.0이 원래 속도이고 1.1이면 1.1배입니다.\n기본, 주변에 플레이어가 있을 때, 전투 중 배율을 각각 따로 정할 수 있고 상황에 맞게 자동으로 바뀝니다.\n명령어: /mspeed (창 열기), /mspeed on|off (켜기/끄기)",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "speed",
+      "movespeed",
+      "이동속도",
+      "이동 속도 조정",
+      "movement",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "기본 / 주변에 플레이어가 있을 때 / 전투 중 이동속도 배율을 따로 조절",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
+    "TestingAssemblyVersion": "1.0.1.0",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797908887,
+    "Changelog": "- 플러그인 이름을 \"이동 속도 조정\"으로 변경 (설정과 `/mspeed` 명령어는 그대로)"
+  },
+  {
     "Author": "Dain-queen",
     "Name": "EnergyPackAuto",
     "InternalName": "EnergyPackAuto",
@@ -347,34 +377,6 @@
     "IsTestingExclusive": false,
     "LastUpdate": 1795318585,
     "Changelog": "- 탈것을 탄 채 대상에게 스킬을 쓰면 게임이 꺼지던 문제 수정. 사거리 확인을 게임 함수 대신 거리 계산으로 바꿨습니다. (시야 확인은 빠졌습니다.)"
-  },
-  {
-    "Author": "D-alamud-prt",
-    "Name": "MoveSpeed",
-    "InternalName": "MoveSpeed",
-    "AssemblyVersion": "1.0.0.0",
-    "Description": "내 캐릭터의 이동속도 배율을 조절합니다. 1.0이 원래 속도이고 1.1이면 1.1배입니다.\n기본, 주변에 플레이어가 있을 때, 전투 중 배율을 각각 따로 정할 수 있고 상황에 맞게 자동으로 바뀝니다.\n명령어: /mspeed (창 열기), /mspeed on|off (켜기/끄기)",
-    "ApplicableVersion": "any",
-    "Tags": [
-      "speed",
-      "이동속도",
-      "movement",
-      "utility"
-    ],
-    "DalamudApiLevel": 15,
-    "LoadRequiredState": 0,
-    "LoadSync": false,
-    "CanUnloadAsync": false,
-    "LoadPriority": 0,
-    "Punchline": "기본 / 주변에 플레이어가 있을 때 / 전투 중 이동속도 배율을 따로 조절",
-    "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
-    "TestingAssemblyVersion": "1.0.0.0",
-    "IsTestingExclusive": false,
-    "LastUpdate": 1797940996,
-    "Changelog": "- 첫 버전\n- 이동속도 배율 조절 (1.0 = 원래 속도, 0.1 ~ 5.0)\n- 기본 / 주변에 플레이어가 있을 때 / 전투 중 배율을 각각 설정, 상황에 맞게 자동 전환\n- 주변으로 볼 거리, 파티원 제외 옵션\n- `/mspeed` 명령어"
   },
   {
     "Name": "vnavmesh CN",

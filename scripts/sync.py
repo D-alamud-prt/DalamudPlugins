@@ -32,7 +32,7 @@ PLUGINS = [
     ("InstantTeleport", None),
     ("EnergyPackAuto", None),
     ("AutoCollectableTurnIn", None),
-    ("MoveSpeed", None),
+    ("-", None),  # 이동 속도 조정 (MoveSpeed) — 한글 저장소 이름을 GitHub가 "-"로 바꿈
 ]
 
 
