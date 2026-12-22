@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (비공개 저장소 이름, 인스톨러에 보일 이름 — None 이면 플러그인 원래 이름)
 PLUGINS = [
+    ("NowOnTrick", None),  # 통합판
     ("NoSolicitingKR", None),
     ("PartyFinderPresets", None),
     ("EnergyPackFlag", None),

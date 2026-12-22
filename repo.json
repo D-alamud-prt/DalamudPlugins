@@ -1,5 +1,35 @@
 [
   {
+    "Author": "D-alamud-prt",
+    "Name": "Now on Trick",
+    "InternalName": "NowOnTrick",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "여러 편의 기능을 한 창에서 골라 켜고 끕니다. 켠 기능은 카드를 눌러 자세히 설정할 수 있습니다.\n- 아이템 일괄 사용, 스킬 사용 시 자동 하차, 파티 모집 양식 저장, 에너지 팩 위치 깃발 찍기\n명령어: /not (창 열기)",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "now on trick",
+      "not",
+      "qol",
+      "편의",
+      "모음",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
+    "TestingAssemblyVersion": "1.0.0.0",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797979594,
+    "Changelog": "- 첫 버전. 편의 플러그인을 모듈로 모아 한 창에서 켜고 끄기\n- 켠 모듈은 카드를 눌러 상세 설정\n- 개별 플러그인 설정 가져오기, 한 번에 모두 옮기기"
+  },
+  {
     "Author": "Dain-queen",
     "Name": "InstantTeleport",
     "InternalName": "InstantTeleport",

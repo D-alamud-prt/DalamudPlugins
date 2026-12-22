@@ -17,6 +17,7 @@ https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/repo.json
 
 | 플러그인 | 설명 |
 |---|---|
+| **Now on Trick** | 편의 기능을 한 창에서 골라 켜고 끄는 모음 (`/not`) |
 | NoSolicitingKR | 내가 정한 단어가 들어간 채팅 숨기기 |
 | PartyFinderPresets | 파티 모집 양식 저장/불러오기 |
 | EnergyPackFlag | 에너지 팩 X 표식 위치에 깃발 자동 찍기 |
