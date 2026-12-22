@@ -32,7 +32,7 @@
     "Author": "D-alamud-prt",
     "Name": "이동 속도 조정",
     "InternalName": "MoveSpeed",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.1.1.0",
     "Description": "내 캐릭터의 이동속도 배율을 조절합니다. 1.0이 원래 속도이고 1.1이면 1.1배입니다.\n기본, 주변에 플레이어가 있을 때, 전투 중 배율을 각각 따로 정할 수 있고 상황에 맞게 자동으로 바뀝니다.\n명령어: /mspeed (창 열기), /mspeed on|off (켜기/끄기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -54,10 +54,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/MoveSpeed/latest.zip",
-    "TestingAssemblyVersion": "1.1.0.0",
+    "TestingAssemblyVersion": "1.1.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797909641,
-    "Changelog": "- 서버 정보 바에 `SP` 추가 — 클릭하면 창 열기/닫기, 마우스를 올리면 현재 배율 표시\r\n- 적용 중인 항목의 표시가 깨져 보이던 문제 수정"
+    "LastUpdate": 1797909740,
+    "Changelog": "- \"주변으로 볼 거리\" 설정을 없애고 50m로 고정"
   },
   {
     "Author": "Dain-queen",
