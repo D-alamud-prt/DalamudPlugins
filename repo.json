@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.3.0.0",
+    "AssemblyVersion": "1.3.1.0",
     "Description": "여러 편의 기능을 한 창에서 골라 켜고 끕니다. 켠 기능은 카드를 눌러 자세히 설정할 수 있습니다.\n- 아이템 일괄 사용, 파티 모집 양식 저장, 이동 속도 조정, 텔레포 캐스팅 제한 해제, 전력 질주 쿨타임 해제, 채팅 단어 필터\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -24,10 +24,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
-    "TestingAssemblyVersion": "1.3.0.0",
+    "TestingAssemblyVersion": "1.3.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797960312,
-    "Changelog": "- 소장품 자동 납품의 이름을 **소장품 납품 최적화**로 변경\r\n- 일반 소장품 거래에서 납품이 안 되던 문제 수정 (목록 순서와 실제 아이템 번호가 달라 엉뚱한 아이템을 고르던 문제)\r\n- 소장품 거래 창에서 Shift를 누르고 있으면 교환 버튼이 \"일괄 납품\"으로 바뀜. 고른 소장품을 전부 납품하고, 화폐가 가득 차면 스스로 멈춤. 납품 중에 버튼을 누르면 중지\r\n- 소장품 거래 창에 \"화폐 거래\" 버튼 추가. 옆에 있는 화폐 교환원의 거래 창을 바로 엶"
+    "LastUpdate": 1797960641,
+    "Changelog": "- 소장품 납품 최적화: 아이템 선택 후 교환으로 넘어가지 못하던 문제 수정\r\n- \"화폐 거래\" 버튼 글자 크기를 옆 버튼과 같게 맞춤"
   },
   {
     "Author": "D-alamud-prt",
