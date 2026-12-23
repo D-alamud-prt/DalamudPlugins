@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.4.1.0",
+    "AssemblyVersion": "1.5.0.0",
     "Description": "여러 편의 기능을 한 창에서 골라 켜고 끕니다. 켠 기능은 카드를 눌러 자세히 설정할 수 있습니다.\n- 아이템 일괄 사용, 파티 모집 양식 저장, 이동 속도 조정, 텔레포 캐스팅 제한 해제, 전력 질주 쿨타임 해제, 소장품 납품 최적화, 채팅 단어 필터\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -24,10 +24,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/latest.zip",
-    "TestingAssemblyVersion": "1.4.1.0",
+    "TestingAssemblyVersion": "1.5.0.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797993444,
-    "Changelog": "- 스킬 사거리 조정: 입력 범위 제한을 없애고 정수만 입력되게 변경"
+    "LastUpdate": 1797993614,
+    "Changelog": "- 스킬 사거리 조정: 돌진기에도 적용"
   },
   {
     "Author": "D-alamud-prt",
