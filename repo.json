@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.8.1.0",
+    "AssemblyVersion": "1.9.0.0",
     "Description": "여러 편의 기능을 한 창에서 골라 켜고 끕니다. 켠 기능은 카드를 눌러 자세히 설정할 수 있습니다.\n- 아이템 일괄 사용, 파티 모집 양식 저장, 이동 속도 조정, 텔레포 캐스팅 제한 해제, 전력 질주 쿨타임 해제, 소장품 납품 최적화, 채팅 단어 필터\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,13 +21,13 @@
     "LoadPriority": 0,
     "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.8.1.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.8.1.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.8.1.0.zip",
-    "TestingAssemblyVersion": "1.8.1.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.9.0.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.9.0.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.9.0.0.zip",
+    "TestingAssemblyVersion": "1.9.0.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797995614,
-    "Changelog": "- 스킬 사거리 조정: 지역 목록에 마을, 하우징을 포함한 모든 맵 추가"
+    "LastUpdate": 1797996070,
+    "Changelog": "- 스킬 사거리 조정: 거리나 범위가 있는 스킬 전부에 적용 (캐스팅 스킬, 마법, 회복·지원, 바닥 지정, 리미트 브레이크, PvP 스킬 포함)\r\n- 스킬 사거리 조정: 부채꼴·직선 범위 스킬이 늘린 거리에서 빗나가던 문제 수정\r\n- 스킬 사거리 조정: 스킬 설명 창에 바뀐 거리와 범위를 표시"
   },
   {
     "Author": "D-alamud-prt",
