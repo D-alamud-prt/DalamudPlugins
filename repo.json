@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.9.5.0",
+    "AssemblyVersion": "1.10.0.0",
     "Description": "여러분을 위한 각종 편의성 플러그인.\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,13 +21,13 @@
     "LoadPriority": 0,
     "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.9.5.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.9.5.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.9.5.0.zip",
-    "TestingAssemblyVersion": "1.9.5.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.10.0.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.10.0.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.10.0.0.zip",
+    "TestingAssemblyVersion": "1.10.0.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797999241,
-    "Changelog": "- 스킬 사거리 조정: 설정 창의 거리 예시와 PvP 상태 문구 제거\r\n- 스킬 사거리 조정: 사용하지 않을 지역 선택 기능 제거 (전에 골라 둔 지역도 해제)"
+    "LastUpdate": 1798049277,
+    "Changelog": "- 필드 텔레포 패널 추가 (개발자용, 테스트 중)"
   },
   {
     "Author": "D-alamud-prt",
