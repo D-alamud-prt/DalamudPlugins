@@ -18,6 +18,9 @@ PUBLIC_REPO = "DalamudPlugins"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{PUBLIC_REPO}/main"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# 플러그인마다 남겨 둘 설치 파일 수
+KEEP = 5
+
 # (비공개 저장소 이름, 인스톨러에 보일 이름 — None 이면 플러그인 원래 이름)
 PLUGINS = [
     ("NowOnTrick", None),  # 통합판
@@ -40,6 +43,14 @@ PLUGINS = [
 def gh(*args, binary=False):
     out = subprocess.run(["gh", "api", *args], check=True, capture_output=True)
     return out.stdout if binary else out.stdout.decode("utf-8")
+
+
+def remove_old(folder: str):
+    """최근 버전 KEEP 개만 남긴다. (latest.zip 은 방식을 바꾸기 전 목록을 위한 것이라 건드리지 않음)"""
+    versions = [f for f in os.listdir(folder) if re.fullmatch(r"[\d.]+\.zip", f)]
+    versions.sort(key=lambda f: [int(n) for n in f[:-4].split(".")])
+    for old in versions[:-KEEP]:
+        os.remove(os.path.join(folder, old))
 
 
 def changelog_from(body: str) -> str:
@@ -70,10 +81,14 @@ def main():
 
         internal = manifest["InternalName"]
         os.makedirs(os.path.join(ROOT, "plugins", internal), exist_ok=True)
-        with open(os.path.join(ROOT, "plugins", internal, "latest.zip"), "wb") as f:
+        # 버전마다 다른 파일로 둔다. 같은 파일을 덮어쓰면, 예전 목록을 들고 있는 달라무드가
+        # "목록의 버전과 파일의 버전이 다름"으로 설치를 거부한다.
+        filename = f"{manifest['AssemblyVersion']}.zip"
+        with open(os.path.join(ROOT, "plugins", internal, filename), "wb") as f:
             f.write(data)
+        remove_old(os.path.join(ROOT, "plugins", internal))
 
-        link = f"{RAW}/plugins/{internal}/latest.zip"
+        link = f"{RAW}/plugins/{internal}/{filename}"
         entry = dict(manifest)
         if display_name:
             entry["Name"] = display_name
