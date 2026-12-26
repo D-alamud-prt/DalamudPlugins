@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.13.0.0",
+    "AssemblyVersion": "1.13.1.0",
     "Description": "여러분을 위한 각종 편의성 플러그인.\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,13 +21,13 @@
     "LoadPriority": 0,
     "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.13.0.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.13.0.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.13.0.0.zip",
-    "TestingAssemblyVersion": "1.13.0.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.13.1.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.13.1.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.13.1.0.zip",
+    "TestingAssemblyVersion": "1.13.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798290189,
-    "Changelog": "- 텔레포 캐스팅 제한 해제: 데존 쿨타임 제한 해제 옵션 추가 (기본 꺼짐), 파티 중에는 끄는 하위 옵션 포함\r\n- 텔레포 캐스팅 제한 해제: 디아뎀, 에우레카, 남부 전선·자트노르, 초승달 섬 안의 데존에도 적용하는 옵션 추가 (기본 꺼짐)\r\n- 텔레포 캐스팅 제한 해제: 즉시 데존으로 이동이 시작되지 않으면 원래대로 캐스팅"
+    "LastUpdate": 1798290429,
+    "Changelog": "- 텔레포 캐스팅 제한 해제: 늑대우리 부두에서도 텔레포, 데존, 데존 쿨타임 제한 해제 적용"
   },
   {
     "Author": "D-alamud-prt",
@@ -64,7 +64,7 @@
     "Author": "D-alamud-prt",
     "Name": "텔레포 캐스팅 제한 해제",
     "InternalName": "TeleportNoCast",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.1.1.0",
     "Description": "텔레포와 데존의 캐스팅 시간을 없애고 바로 이동합니다.\n주변에 다른 플레이어가 있을 때는 원래대로 캐스팅하게 하는 옵션이 있습니다.\n명령어: /nocast (창 열기), /nocast on|off (켜기/끄기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -83,13 +83,13 @@
     "LoadPriority": 0,
     "Punchline": "텔레포·데존을 캐스팅 없이 바로 사용",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.0.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.0.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.0.0.zip",
-    "TestingAssemblyVersion": "1.1.0.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.1.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.1.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.1.0.zip",
+    "TestingAssemblyVersion": "1.1.1.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798290128,
-    "Changelog": "- 데존 쿨타임 제한 해제 옵션 추가 (기본 꺼짐), 파티 중에는 끄는 하위 옵션 포함\r\n- 디아뎀, 에우레카, 남부 전선·자트노르, 초승달 섬 안의 데존에도 적용하는 옵션 추가 (기본 꺼짐)\r\n- 즉시 데존으로 이동이 시작되지 않으면 원래대로 캐스팅"
+    "LastUpdate": 1798290367,
+    "Changelog": "- 늑대우리 부두에서도 텔레포, 데존, 데존 쿨타임 제한 해제 적용"
   },
   {
     "Author": "D-alamud-prt",
