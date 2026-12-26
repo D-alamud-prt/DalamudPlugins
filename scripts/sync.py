@@ -36,7 +36,7 @@ PLUGINS = [
     ("InstantTeleport", None),
     ("EnergyPackAuto", None),
     ("-", None),  # 이동 속도 조정 (MoveSpeed) — 한글 저장소 이름을 GitHub가 "-"로 바꿈
-    ("TeleportNoCast", None),  # 텔레포 캐스팅 제한 해제
+    ("TeleportNoCast", None),  # 즉시 텔레포/데존
 ]
 
 
