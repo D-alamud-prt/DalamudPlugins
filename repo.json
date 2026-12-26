@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.11.4.0",
+    "AssemblyVersion": "1.12.0.0",
     "Description": "여러분을 위한 각종 편의성 플러그인.\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,13 +21,13 @@
     "LoadPriority": 0,
     "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.11.4.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.11.4.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.11.4.0.zip",
-    "TestingAssemblyVersion": "1.11.4.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.12.0.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.12.0.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.12.0.0.zip",
+    "TestingAssemblyVersion": "1.12.0.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798235993,
-    "Changelog": "- 이동 속도 조정: 적용 우선순위를 전투 중 > 주변에 플레이어가 있을 때 > 기본 순으로 변경 (전에는 전투와 주변 플레이어가 겹치면 더 느린 쪽)"
+    "LastUpdate": 1798237776,
+    "Changelog": "- 전력 질주 쿨타임 해제: \"파티 중에는 쿨타임 해제 끄기\" 옵션 추가 (기본 꺼짐)"
   },
   {
     "Author": "D-alamud-prt",
