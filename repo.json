@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.15.1.0",
+    "AssemblyVersion": "1.15.1.1",
     "Description": "여러분을 위한 각종 편의성 플러그인.\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,13 +21,13 @@
     "LoadPriority": 0,
     "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.15.1.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.15.1.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.15.1.0.zip",
-    "TestingAssemblyVersion": "1.15.1.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.15.1.1.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.15.1.1.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.15.1.1.zip",
+    "TestingAssemblyVersion": "1.15.1.1",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798425612,
-    "Changelog": "- 파티 목록 직업 순서: 레이드 프리셋을 추가하면 처음부터 전체 직업이 한 줄로 나오게 변경\r\n- 파티 목록 직업 순서: 소개말 변경"
+    "LastUpdate": 1798426180,
+    "Changelog": "- 파티 목록 직업 순서: 전체 공개로 변경 (개발자 코드 없이 사용 가능)"
   },
   {
     "Author": "D-alamud-prt",
