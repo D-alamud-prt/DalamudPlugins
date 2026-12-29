@@ -3,7 +3,7 @@
     "Author": "D-alamud-prt",
     "Name": "Now on Trick",
     "InternalName": "NowOnTrick",
-    "AssemblyVersion": "1.16.3.0",
+    "AssemblyVersion": "1.16.4.0",
     "Description": "여러분을 위한 각종 편의성 플러그인.\n명령어: /not (창 열기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,19 +21,19 @@
     "LoadPriority": 0,
     "Punchline": "편의 기능을 한 창에서 골라 켜고 끄는 모음 플러그인",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.16.3.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.16.3.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.16.3.0.zip",
-    "TestingAssemblyVersion": "1.16.3.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.16.4.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.16.4.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/NowOnTrick/1.16.4.0.zip",
+    "TestingAssemblyVersion": "1.16.4.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798530791,
-    "Changelog": "- 즉시 텔레포/데존: 무인도 데존과 우주 데존을 쓰면 원래 데존과 다른 위치로 이동하던 문제 수정\r\n- 즉시 텔레포/데존: 즉시 데존을 쓸 때 나오던 \"라라펠족이 아니므로, 안전한 위치로 이동합니다.\" 문구 숨김"
+    "LastUpdate": 1798531175,
+    "Changelog": "- 즉시 텔레포/데존: 무인도 데존과 우주 데존을 캐스팅 없이 원래 데존 도착 위치로 바로 이동하도록 변경 (우주는 행성마다 처음 한 번만 캐스팅)"
   },
   {
     "Author": "D-alamud-prt",
     "Name": "즉시 텔레포/데존",
     "InternalName": "TeleportNoCast",
-    "AssemblyVersion": "1.1.5.0",
+    "AssemblyVersion": "1.1.6.0",
     "Description": "텔레포와 데존의 캐스팅 시간을 없애고 바로 이동합니다.\n주변에 다른 플레이어가 있을 때는 원래대로 캐스팅하게 하는 옵션이 있습니다.\n명령어: /nocast (창 열기), /nocast on|off (켜기/끄기)",
     "ApplicableVersion": "any",
     "Tags": [
@@ -52,13 +52,13 @@
     "LoadPriority": 0,
     "Punchline": "텔레포·데존을 캐스팅 없이 바로 사용",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.5.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.5.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.5.0.zip",
-    "TestingAssemblyVersion": "1.1.5.0",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.6.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.6.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/TeleportNoCast/1.1.6.0.zip",
+    "TestingAssemblyVersion": "1.1.6.0",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798530785,
-    "Changelog": "- 무인도 데존과 우주 데존을 쓰면 원래 데존과 다른 위치로 이동하던 문제 수정\r\n- 즉시 데존을 쓸 때 나오던 \"라라펠족이 아니므로, 안전한 위치로 이동합니다.\" 문구 숨김"
+    "LastUpdate": 1798531165,
+    "Changelog": "- 무인도 데존과 우주 데존을 캐스팅 없이 원래 데존 도착 위치로 바로 이동하도록 변경 (우주는 행성마다 처음 한 번만 캐스팅)"
   },
   {
     "Author": "D-alamud-prt",
