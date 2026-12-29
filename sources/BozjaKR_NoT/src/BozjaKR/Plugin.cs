@@ -70,7 +70,19 @@ public unsafe partial class Plugin : IDalamudPlugin
     readonly TripMount mount = new();
     long dismountStarted;
 
-    float radius => settings.Radius;
+    // BozjaKR_NoT: set after repeated detour failures, until arrival or the next selection.
+    bool direct;
+    float radius => direct ? 0 : settings.Radius;
+    bool GoDirect(long now)
+    {
+        if (direct || !travel.DetourExhausted || (encounter.Joined && !cond[ConditionFlag.Mounted])) return false;
+        direct = true;
+        travel.Stop(); travel.ClearDetourFailures();
+        entry.Reset(); landing.Reset(); continuation.Reset(); ridePreview.Reset();
+        shortLeg = null; legAttempts = 0; emptySince = 0;
+        journal.Add("경로", $"우회 탐색 {Travel.DetourLimit}회 실패 · 우회 없이 이동", now);
+        return true;
+    }
 
     long next, fastCheck, ceLast, travelWait, confirmUntil;
     string state = "활동 구역을 선택해 주세요.";
@@ -462,6 +474,7 @@ public unsafe partial class Plugin : IDalamudPlugin
     void ClearSelection()
     {
         selected = 0;
+        direct = false;
         ridePreview.Reset();
         blockedStep = null;
         encounter.Reset();
@@ -602,10 +615,12 @@ public unsafe partial class Plugin : IDalamudPlugin
     }
     void EnterField(Vector3 pos, Vector3 center, float extent, List<Threat> threats, long now, Vector3? landingPoint = null)
     {
+        if (GoDirect(now)) { threats = []; landingPoint = null; }
         float remaining = Arrival.Horizontal(pos, center);
         var goal = landingPoint.GetValueOrDefault();
         if (!landingPoint.HasValue && !entry.TrySafeGoal(pos, center, extent, threats, radius, out goal))
         {
+            travel.EntryBlocked(now);
             travel.Stop(); continuation.Reset(); shortLeg = null;
             state = "주변 몬스터를 피해 진입 지점 탐색 중";
             if (emptySince == 0) emptySince = now;
@@ -645,6 +660,7 @@ public unsafe partial class Plugin : IDalamudPlugin
         {
             emptySince = 0;
             if (travel.Go(pos, goal, threats, radius, now, strict: remaining < extent + 30)) return;
+            if (GoDirect(now)) return;
             if (!encounter.Joined && remaining <= extent + 12 && services.Ready &&
                 entry.TryRim(pos, center, extent, goal, threats, radius, services.Snap, out var rim) &&
                 travel.Go(pos, rim, threats, radius, now, strict: true, shortDetour: true))
@@ -885,6 +901,12 @@ public unsafe partial class Plugin : IDalamudPlugin
             if (targets.Target != null) targets.Target = null;
             rotation.Field(true, now);
         }
+        if (inside && !cond[ConditionFlag.Mounted])
+        {
+            // Arrived on foot. Pulls inside the skirmish use the normal clearance again.
+            direct = false;
+            travel.ClearDetourFailures();
+        }
         var mobs = Hostiles();
         bool yamatsumi = inside && Yamatsumi.Encounter(map, selected);
         var linked = yamatsumi ? LinkedKoja(mobs, fate.Position, fate.Radius + 3) : null;
@@ -970,7 +992,7 @@ public unsafe partial class Plugin : IDalamudPlugin
             else travel.Stop();
             return;
         }
-        state = (distance < fate.Radius + 8 ? "돌발 안쪽 진입 · " : "이동 · ") + fate.Name;
+        state = (distance < fate.Radius + 8 ? "돌발 안쪽 진입 · " : direct ? "우회 없이 이동 · " : "이동 · ") + fate.Name;
         EnterField(pos, fate.Position, fate.Radius, threats, now, landingPoint);
     }
 }

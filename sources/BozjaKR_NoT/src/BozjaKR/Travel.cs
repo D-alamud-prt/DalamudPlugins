@@ -31,7 +31,21 @@ sealed class Travel(INavigation nav)
     Vector3 onward;
     long viaUntil;
     public bool PauseRecovery { get; set; }
-    public void ResetHistory() { avoidUntil = 0; trail.Reset(); }
+    public void ResetHistory() { avoidUntil = 0; trail.Reset(); ClearDetourFailures(); }
+    // BozjaKR_NoT: failed detour searches since the last movement command.
+    // Survives Stop() because one blocked trip stops and restarts the search.
+    public const int DetourLimit = 5;
+    public int DetourFailures { get; private set; }
+    public bool DetourExhausted => DetourFailures >= DetourLimit;
+    long nextBlocked;
+    public void ClearDetourFailures() { DetourFailures = 0; nextBlocked = 0; }
+    // No safe entry point at all counts as a failed search, but not on every tick.
+    public void EntryBlocked(long now)
+    {
+        if (now < nextBlocked) return;
+        nextBlocked = now + 800;
+        DetourFailures++;
+    }
     public void Pause() { progress.Reset(); trail.Break(); motion.Reset(); }
     void RememberFailure(Vector3 pos, Vector3 goal, long now)
     {
@@ -135,6 +149,7 @@ sealed class Travel(INavigation nav)
     bool Failed() { Stop(); return false; }
     bool Retry(Vector3 from, List<Threat> mobs, float radius, long now)
     {
+        if (risk.HasValue || detourSince >= 0) DetourFailures++;
         ClearPlan();
         // A failed replacement should not interrupt a safe forward route.
         // Retain only a short overlap, never an old command heading away.
@@ -293,11 +308,12 @@ sealed class Travel(INavigation nav)
             }
             if (fallback == null || Vector3.Distance(requested, dest) > 6)
             {
+                DetourFailures++;
                 Notice?.Invoke("우회 시간 만료 · 안전 경로 없음",now);
                 return Failed();
             }
             Trim(fallback, from);
-            if (FirstRisk(from, requested, fallback, mobs, radius) != null) return Failed();
+            if (FirstRisk(from, requested, fallback, mobs, radius) != null) { DetourFailures++; return Failed(); }
             return Finish(from, fallback, mobs, radius, now);
         }
         // A pack can walk into a previously clear route during a slow ground query.
@@ -511,6 +527,7 @@ sealed class Travel(INavigation nav)
         // A ground path can go around a hill well outside both valid endpoints.
         if (pullLimit is PullLimit bounds && !route.All(bounds.Allows)) return Failed();
         nav.Move(route);
+        ClearDetourFailures();
         if (risk.HasValue)
         {
             var axis = requested-from;

@@ -413,7 +413,7 @@ public unsafe partial class Plugin
                     }
                     SliderWidth("우회 반경");
                     dirty |= ImGui.SliderFloat("우회 반경", ref settings.Radius, 0, 35, "%.1f m");
-                    ImGui.TextWrapped("돌발 진입과 하차 중에도 일반 몬스터의 이동 방향과 감지 범위를 확인합니다. 0으로 설정하면 우회를 끕니다.");
+                    ImGui.TextWrapped("돌발 진입과 하차 중에도 일반 몬스터의 이동 방향과 감지 범위를 확인합니다. 0으로 설정하면 우회를 끕니다. 돌발로 이동할 때 우회 탐색이 5회 실패하면 우회 없이 바로 이동합니다.");
                 }
                 break;
             case "combat":

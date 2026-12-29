@@ -255,6 +255,24 @@ Check(Activities.Preferred(975, 3664)?.Name == 3665 && Activities.Preferred(920,
 List<Offer> openings = [new(1, "excluded", false, true, 5), new(2, "new", true, false, 40)];
 Check(RecruitmentPlan.Choose(920, openings, 1, new HashSet<ushort> { 1 }).Id == 2, "exclude previously selected CE even when admission opens");
 Check(RecruitmentPlan.Choose(920, openings, 1, new HashSet<ushort> { 1, 2 }).Id == 0, "all CEs disabled");
+{
+    // Surrounded: no detour can be planned, whatever the ground query says.
+    var shut = new FakeNav { Ready = true, Immediate = true };
+    var trip = new Travel(shut);
+    List<Threat> ring = [];
+    for (int i = 0; i < 24; i++)
+        ring.Add(new Threat(30 * new Vector3(MathF.Sin(i*MathF.Tau/24),0,MathF.Cos(i*MathF.Tau/24)), Sense.Sound, 0, 0, 3));
+    var awayGoal = new Vector3(200,0,0);
+    long clock = 1000, begun = clock;
+    while (!trip.DetourExhausted && clock < begun + 20000) { trip.Go(default, awayGoal, ring, 16, clock); clock += 50; }
+    Check(trip.DetourExhausted && shut.Moves == 0, $"NoT: five failed detours counted across restarts ({clock - begun} ms)");
+    trip.Stop();
+    Check(trip.DetourExhausted, "NoT: stopping does not hide the failures");
+    for (int i = 0; i < 4 && shut.Moves == 0; i++) { trip.Go(default, awayGoal, [], 0, clock); clock += 50; }
+    Check(shut.Moves == 1 && trip.DetourFailures == 0, "NoT: direct route starts and movement clears the count");
+    for (int i = 0; i < 10; i++) trip.EntryBlocked(clock + i * 100);
+    Check(trip.DetourFailures == 2, "NoT: a blocked entry is not counted every tick");
+}
 Check(LostPlan.Refresh(null,0) && LostPlan.Refresh(null,10), "NoT: missing Reflect is always applied");
 Check(!LostPlan.Refresh(.4f,0) && LostPlan.Refresh(3,3) && !LostPlan.Refresh(3.1f,3) && LostPlan.Refresh(10,10), "NoT: Reflect refresh slider 0 to 10");
 Check(LostPlan.Reraise(2355,"") && LostPlan.Reraise(1,"리레이즈") && !LostPlan.Reraise(2337,"리플렉트"), "NoT: Reraise detection");
