@@ -1,0 +1,12 @@
+{
+  "Name": "보즈야 전선 도우미 KR_NoT",
+  "InternalName": "BozjaKR_NoT",
+  "Author": "BozjaKR (수정: D-alamud-prt)",
+  "AssemblyVersion": "0.6.3.0",
+  "DalamudApiLevel": 15,
+  "ApplicableVersion": "any",
+  "Punchline": "보즈야와 자트노르 돌발 및 비상 교전",
+  "Description": "보즈야 전선 도우미 KR 0.6.2의 수정본. 시크족과 재회하다 참여 중 로스트 리플렉트 자동 사용, 리레이저 자동 사용 추가. /bzkr 메인 창 · /bzkr config 설정 · /bzkr stop 중지. 원본 BozjaKR은 끄고 사용하세요.",
+  "IconUrl": "https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/plugins/BozjaKR_NoT/icon.png",
+  "RepoUrl": "https://github.com/D-alamud-prt/DalamudPlugins/tree/main/sources/BozjaKR_NoT"
+}

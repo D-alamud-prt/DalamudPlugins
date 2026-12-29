@@ -33,6 +33,7 @@ https://raw.githubusercontent.com/D-alamud-prt/DalamudPlugins/main/repo.json
 | vnavmesh CN | AtmoOmen의 vnavmesh CN 사본 (아래 참고) |
 | Questionable (vnavmesh CN 호환) | puni.sh Questionable에서 vnavmesh CN도 인식하게 한 곳만 고친 사본 (아래 참고) |
 | Wrath Combo (보즈야 전 역할) | puni.sh Wrath Combo에서 보즈야 기술 옵션을 힐러·딜러도 쓰게 한 곳만 고친 사본 (아래 참고) |
+| 보즈야 전선 도우미 KR_NoT | BozjaKR 수정본. 로스트 리플렉트·리레이저 자동 사용 추가 ([소스](sources/BozjaKR_NoT), AGPL-3.0) |
 
 ### vnavmesh CN
 
