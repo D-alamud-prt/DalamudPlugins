@@ -7,7 +7,7 @@
 <Nullable>enable</Nullable>
 <AssemblyName>BozjaKR_NoT</AssemblyName>
 <RootNamespace>BozjaKR</RootNamespace>
-<Version>0.6.4</Version>
+<Version>0.6.5</Version>
 <DalamudLibPath Condition="'$(DalamudLibPath)'==''">$(APPDATA)/XIVLauncher/addon/Hooks/dev</DalamudLibPath>
 </PropertyGroup>
 <ItemGroup>

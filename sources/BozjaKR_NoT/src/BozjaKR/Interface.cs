@@ -78,6 +78,7 @@ public unsafe partial class Plugin
         {
             OcelotTheme.Push();
             if (config) return;
+            layout.Extra = Forecast.Covers(p.client.TerritoryType) ? 3 * ImGui.GetTextLineHeightWithSpacing() / ImGuiHelpers.GlobalScale : 0;
             // Apply a remembered size only once per switch. Reapplying every frame
             // prevents the native bottom-right resize grip from tracking the mouse.
             SizeCondition = layout.ChangeMode(p.Compact) ? ImGuiCond.Always : ImGuiCond.FirstUseEver;
@@ -192,6 +193,7 @@ public unsafe partial class Plugin
         if (ImGui.GetItemRectMax().X + ImGui.GetStyle().ItemSpacing.X + ImGui.CalcTextSize(mode).X
             <= ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X) ImGui.SameLine();
         ImGui.TextColored(OcelotTheme.GoldBright, mode);
+        WeatherLines(zone);
 
         // Keep the controls and the gold frame outside the scrolling content.
         float scale = ImGuiHelpers.GlobalScale;
@@ -294,6 +296,22 @@ public unsafe partial class Plugin
                     }
                 }
             }
+    }
+    string WeatherName(byte id) => Forecast.Name(id) ??
+        data.GetExcelSheet<Lumina.Excel.Sheets.Weather>().GetRowOrDefault(id)?.Name.ToString() ?? $"#{id}";
+    void WeatherLines(uint zone)
+    {
+        if (!Forecast.Covers(zone)) return;
+        long now = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.GetServerTime();
+        var upcoming = Forecast.Upcoming(zone, now);
+        // Trust the game for the current weather; an engagement may override the forecast.
+        var manager = FFXIVClientStructs.FFXIV.Client.Game.WeatherManager.Instance();
+        byte shown = manager == null ? (byte)0 : manager->GetCurrentWeather();
+        string current = WeatherName(shown != 0 ? shown : upcoming[0]);
+        using var wrap = ImRaii.TextWrapPos(0);
+        ImGui.TextUnformatted($"현재 날씨: {current}");
+        ImGui.TextUnformatted($"다음 날씨: {WeatherName(upcoming[1])} ({Forecast.Remaining(now)})");
+        ImGui.TextUnformatted($"날씨 변경: {current}(지금) > " + string.Join(" > ", upcoming.Skip(1).Select(WeatherName)));
     }
     void World(uint zone)
     {

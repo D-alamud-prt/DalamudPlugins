@@ -1716,6 +1716,15 @@ Check(!entry602.TryRim(approach602,zero,35,rim602,pack602,16,_=>null,out _) &&
     !entry602.TryRim(approach602,zero,35,rim602,pack602,16,_=>approach602,out _),
     "no rim fallback on missing, occupied or outside mesh points");
 
+// 2027-01-01 15:57 KST: the game showed thunder in Zadnor.
+const long weather650 = 1798786620;
+Check(Forecast.At(975, weather650) == 9 && Forecast.At(920, weather650) == 9, "forecast matches the observed weather");
+Check(Forecast.Upcoming(975, weather650).SequenceEqual(new byte[] { 9, 5, 2, 2, 2 }) &&
+    Forecast.Upcoming(920, weather650).SequenceEqual(new byte[] { 9, 5, 7, 2, 7 }), "each zone uses its own rates");
+Check(Forecast.Remaining(weather650) == "10분 후" && Forecast.Remaining(1400 * 5 - 30) == "1분 이내" &&
+    Forecast.Remaining(1400 * 5) == "24분 후", "time until the next weather");
+Check(Enumerable.Range(0, 5000).All(i => new[] { 920u, 975u }.All(z => Forecast.Name(Forecast.At(z, weather650 + i * 1400L)) != null)), "every forecast has a name");
+
 class FakePresets : IPresets
 {
     public List<string> History = new();

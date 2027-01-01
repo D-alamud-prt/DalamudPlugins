@@ -6,6 +6,6 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../BozjaKR/Mobility.cs;../BozjaKR/FieldPlans.cs;../BozjaKR/Rules.cs;../BozjaKR/CampRoute.cs;../BozjaKR/ProofTrade.cs;../BozjaKR/Travel.cs;../BozjaKR/Detours.cs;../BozjaKR/Awareness.cs;../BozjaKR/Summoning.cs;../BozjaKR/FarmRoutes.cs;../BozjaKR/FarmPull.cs;../BozjaKR/Planning.cs;../BozjaKR/Activities.cs;../BozjaKR/Combat.cs;../BozjaKR/LostPlan.cs;../BozjaKR/AdvancePlan.cs;../BozjaKR/UI/PanelLayout.cs" />
+    <Compile Include="../BozjaKR/Mobility.cs;../BozjaKR/FieldPlans.cs;../BozjaKR/Rules.cs;../BozjaKR/CampRoute.cs;../BozjaKR/ProofTrade.cs;../BozjaKR/Travel.cs;../BozjaKR/Detours.cs;../BozjaKR/Awareness.cs;../BozjaKR/Summoning.cs;../BozjaKR/FarmRoutes.cs;../BozjaKR/FarmPull.cs;../BozjaKR/Planning.cs;../BozjaKR/Activities.cs;../BozjaKR/Combat.cs;../BozjaKR/LostPlan.cs;../BozjaKR/Forecast.cs;../BozjaKR/AdvancePlan.cs;../BozjaKR/UI/PanelLayout.cs" />
   </ItemGroup>
 </Project>

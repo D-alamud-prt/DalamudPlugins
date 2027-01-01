@@ -10,7 +10,9 @@ internal sealed class PanelLayout(bool compact)
     Vector2 fullSize = new(540, 680);
     Vector2? compactSize;
     public bool Compact { get; private set; } = compact;
-    public Vector2 Minimum => Compact ? new(248, 120) : new(248, 152);
+    // BozjaKR_NoT: height of the weather lines while they are shown.
+    public float Extra { get; set; }
+    public Vector2 Minimum => (Compact ? new Vector2(248, 120) : new Vector2(248, 152)) + new Vector2(0, Extra);
     public Vector2 Size => Compact ? compactSize ?? new Vector2(Math.Min(fullSize.X, 360), 165) : fullSize;
 
     public bool ChangeMode(bool next)
